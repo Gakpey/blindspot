@@ -64,6 +64,23 @@ class TestGroundTruth(unittest.TestCase):
         found = re.findall(rf"host={host} status=500 bytes=\d+", task.messages[-1]["content"])
         self.assertEqual(len(found), task.gold)
 
+    def test_aggregation_gold_matches_document_across_seeds(self):
+        import re
+
+        for seed in range(40):
+            for mode in ("count", "sum"):
+                task = generate("aggregation", seed=seed, length=8000, depth=0.5, items=6, mode=mode)
+                host = task.meta["host"]
+                hits = re.findall(rf"host={host} status=500 bytes=(\d+)", task.messages[-1]["content"])
+                if mode == "count":
+                    self.assertEqual(
+                        len(hits), task.gold, f"seed {seed}: document has {len(hits)} matches, gold {task.gold}"
+                    )
+                else:
+                    self.assertEqual(
+                        sum(map(int, hits)), task.gold, f"seed {seed}: document sums differently from gold"
+                    )
+
     def test_retrieval_fact_in_document(self):
         task = generate("retrieval", seed=4, length=8000, depth=0.5)
         self.assertIn(str(task.gold), task.messages[-1]["content"])

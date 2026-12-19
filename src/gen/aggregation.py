@@ -44,7 +44,9 @@ def generate(
         if rng.random() < 0.5:
             insertions.append((pos, _log(host, rng.choice([429, 502, 503]), rng.randint(100, 9000), rng)))
         else:
-            other = f"FLUX-{rng.randint(10, 99):02d}"
+            other = host
+            while other == host:
+                other = f"FLUX-{rng.randint(10, 99):02d}"
             insertions.append((pos, _log(other, 500, rng.randint(100, 9000), rng)))
 
     if mode == "count":
