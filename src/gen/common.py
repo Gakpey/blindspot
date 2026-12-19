@@ -295,6 +295,7 @@ def make_task(
     messages = bare_question(question) if bare else document_prompt(context, question, system)
     meta = dict(meta or {})
     meta.setdefault("style", style)
+    meta.setdefault("variant", variant)
     return Task(
         id=task_id(family, seed, target_length, depth, variant),
         family=family,

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -21,6 +22,14 @@ DEFAULT_ATLAS = Path("eval/atlas.json")
 
 def bin_length(tokens: int) -> int:
     return min(LENGTH_LADDER, key=lambda x: abs(x - tokens))
+
+
+def variant_from_id(family: str, task_id: str) -> str:
+    """Recover the variant from an id like multihop-k4-32k-d050-s123."""
+    match = re.match(rf"^{re.escape(family)}-(.*?)(\d+)k-d(\d+)-s(\d+)$", task_id or "")
+    if not match:
+        return ""
+    return match.group(1).rstrip("-")
 
 
 def build_tasks(cell: dict, n: int, template: str = "default") -> list:
@@ -163,7 +172,7 @@ def aggregate(records: list[dict], *, model: str = "", base_url: str = "") -> di
     for rec in records:
         key = (
             rec["family"],
-            rec.get("variant") or "",
+            rec.get("variant") or variant_from_id(rec["family"], rec.get("task_id", "")),
             rec["length_bin"] if "length_bin" in rec else bin_length(rec["prompt_tokens"]),
             round(rec["depth"], 4),
         )
@@ -189,6 +198,8 @@ def aggregate(records: list[dict], *, model: str = "", base_url: str = "") -> di
                     {
                         "followed_document": sum(1 for r in rows if r.get("answer_kind") == "conflict") / len(rows),
                         "from_memory": sum(1 for r in rows if r.get("answer_kind") == "truth") / len(rows),
+                        "group": rows[0].get("group"),
+                        "condition": rows[0].get("condition"),
                     }
                     if family == "counterfactual"
                     else {}

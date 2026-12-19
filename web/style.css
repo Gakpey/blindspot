@@ -367,7 +367,7 @@ h2 {
   color: var(--dim);
 }
 
-.chart-card svg { display: block; width: 100%; height: auto; margin-top: 6px; }
+.chart-card svg { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 6px; }
 
 .obedience-layout {
   display: grid;

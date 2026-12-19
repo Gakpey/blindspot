@@ -299,7 +299,7 @@
       side.innerHTML = "";
       return;
     }
-    const condition = (c) => (c.variant || "").split("-").pop();
+    const condition = (c) => c.condition || (c.variant || "").split("-").pop();
     const pool = (condition_) => {
       const map = new Map();
       cf.filter((c) => condition(c) === condition_).forEach((c) => {

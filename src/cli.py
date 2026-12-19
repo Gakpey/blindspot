@@ -480,6 +480,27 @@ def cmd_bisect(args) -> int:
     return 0
 
 
+def cmd_cf(args) -> int:
+    client = make_client(args)
+    tasks = []
+    for length in [parse_length(x) for x in args.lengths.split(",")]:
+        for depth in [float(x) / 100 for x in args.depths.split(",")]:
+            tasks += _cf_tasks(length, depth, args.items)
+    print(f"counterfactual: {len(tasks)} tasks", flush=True)
+    records = atlas.run_tasks(
+        client, tasks, concurrency=args.concurrency, results_path=Path(args.results)
+    )
+    for row in _cf_summary(records):
+        extra = ""
+        if "followed_document" in row:
+            extra = f" follow_doc={row['followed_document']:.2f} from_memory={row['from_memory']:.2f}"
+        print(
+            f"{row['group']:<8} {row['condition']:<8} n={row['n']:<3} "
+            f"acc={(row['accuracy'] or 0):.2f} [{row['wilson_lo']:.2f},{row['wilson_hi']:.2f}]{extra}"
+        )
+    return 0
+
+
 def cmd_usage(args) -> int:
     print(json.dumps(UsageTracker().budget_state(), indent=1))
     return 0
@@ -540,6 +561,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     usage = sub.add_parser("usage", help="show token budget state")
     usage.set_defaults(func=cmd_usage)
+
+    cf = sub.add_parser("cf", help="counterfactual sweep: conflict / control / bare")
+    cf.add_argument("--lengths", default="128k")
+    cf.add_argument("--depths", default="0,50,100", help="percent depths")
+    cf.add_argument("--items", type=int, default=40)
+    cf.add_argument("--concurrency", type=int, default=4)
+    cf.add_argument("--results", default=str(RESULTS))
+    cf.add_argument("--model", default=None)
+    cf.add_argument("--base-url", default=None)
+    cf.add_argument("--max-tokens", type=int, default=None)
+    cf.set_defaults(func=cmd_cf)
 
     bisect = sub.add_parser("bisect", help="minimal-sufficient-context probe")
     bisect.add_argument("--family", default="retrieval")
