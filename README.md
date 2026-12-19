@@ -15,9 +15,9 @@ Built for the SubQ Savant contest; works against any OpenAI-compatible endpoint.
 
 - **Endpoint**: `https://api.subq.ai/v1` (OpenAI-compatible Chat Completions), model
   `subq-savant-1.4` (alias `subq-savant-latest`), key from `SUBQ_API_KEY`.
-- **Window**: 4M tokens shared between input and output, per the SubQ docs. The largest prompt
-  actually sent in the gate was ~1.05M tokens, inside a 4M window; the full grid adds 2M and
-  3.6M cells.
+- **Window**: 4M tokens shared between input and output, per the SubQ docs. I verified
+  **3,944,495 input tokens in a single call** (correct answer, 129.5 s), and the grid
+  runs cells at 3.6M.
 - **Real token counts**: every result is binned by the API-reported `usage.prompt_tokens`,
   never by my own estimate. The local estimate (cl100k) drifted by under 1.2% at 1M tokens, so
   the bins and the estimates agree closely; the raw numbers are in `eval/results.jsonl`.
@@ -55,7 +55,8 @@ evidence** (bisect the context while the answer stays correct).
    Single-fact tasks are solved, multi-item aggregation is not.
 2. **Single-evidence tasks are solved to 3.6M.** Retrieval **99% [96, 100] n=150**,
    multi-hop **99% [97, 100] n=285**, distractors **100% [94, 100] n=59**, state tracking
-   **100% [94, 100] n=59**.
+   **100% [94, 100] n=59**. A separate probe retrieved a fact correctly at **3,944,495**
+   input tokens, the top of the documented 4M window.
 3. **A weak position effect at the end of the context.** Multi-hop at depth 0%: **100%
    [95, 100] n=75**; at 100%: **95% [87, 98] n=75** (p=0.043). One borderline test, treat
    as a hint.

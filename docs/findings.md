@@ -27,6 +27,8 @@ single-fact tasks are solved, multi-item aggregation is not.
 - Retrieval: **99% [96, 100], n=150** (100% at every length bin from 128k to 3.6M).
 - Multi-hop: **99% [97, 100], n=285**; k=4 at 1M **100% [87, 100] n=25**, at 3.6M
   **100% [76, 100] n=12**.
+- A separate retrieval probe at **3,944,495 input tokens** answered correctly in
+  129.5 s, so the usable window was verified to the top of the documented 4M.
 - Distractor robustness (near-duplicates, revisions, negations): **100% [94, 100], n=59**.
 - State tracking (scattered set/incr/delete): **100% [94, 100], n=59**.
 

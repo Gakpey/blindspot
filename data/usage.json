@@ -1,16 +1,16 @@
 {
  "budget_tokens": 630000000,
- "input_tokens": 453527119,
+ "input_tokens": 457471614,
  "cached_input_tokens": 4224,
- "output_tokens": 1405686,
- "api_calls": 1270,
+ "output_tokens": 1406094,
+ "api_calls": 1271,
  "cache_hits": 203,
- "estimated_cost_usd": 46.055192,
+ "estimated_cost_usd": 46.449845,
  "by_family": {
   "retrieval": {
-   "input_tokens": 89864092,
-   "output_tokens": 16515,
-   "calls": 169
+   "input_tokens": 93808587,
+   "output_tokens": 16923,
+   "calls": 170
   },
   "multihop": {
    "input_tokens": 175283621,
@@ -20663,7 +20663,19 @@
    "cost_usd": 0.377749,
    "length_target": 3600000,
    "depth": 1.0
+  },
+  {
+   "ts": "2026-12-19T12:27:27+00:00",
+   "task_id": "window-probe-3900000",
+   "family": "retrieval",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 3944495,
+   "cached_tokens": 0,
+   "completion_tokens": 408,
+   "latency_s": 129.524,
+   "cache_hit": false,
+   "cost_usd": 0.394653
   }
  ],
- "updated_at": "2026-12-19T12:25:17+00:00"
+ "updated_at": "2026-12-19T12:28:18+00:00"
 }
