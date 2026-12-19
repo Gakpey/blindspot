@@ -1,85 +1,80 @@
 # Findings
 
-SubQ Savant 1.4, 1361 recorded calls through `https://api.subq.ai/v1`, binned by
+SubQ Savant 1.4, 1271 recorded calls through `https://api.subq.ai/v1`, binned by
 API-reported prompt tokens. Intervals are Wilson 95%; every cell carries its n.
-"Observed" is what the numbers show; "hypothesis" is my interpretation and is
-labelled as such.
+"Observed" is what the numbers show; "hypothesis" is my interpretation and is labelled.
 
 ## 1. Aggregation collapses as context grows (observed)
 
-Pooled accuracy on counting/summing matching log lines: **22% [16, 29], n=150**.
+Pooled accuracy on counting/summing matching log lines: **33/150 = 22% [16, 29]**.
 
 | length | 32k | 128k | 256k | 512k | 1M | 2M | 3.6M |
 |---|---|---|---|---|---|---|---|
-| accuracy | 36% | 31% | 7% | 8% | 12% | 17% | 0% |
-| n | 42 | 35 | 15 | 25 | 24 | 6 | 3 |
+| accuracy | 43% | 31% | 7% | 8% | 12% | 11% | 0% |
+| n | 35 | 35 | 15 | 25 | 25 | 9 | 6 |
 
-Both variants fail (count 35%→9%; sum 53%→15% from 32k to 1M). The misses are
-near misses, not confusion: counts come back 17-19 against a gold of 20, sums are
-~10% low. The model finds the needle but loses a few of the many matching lines.
+Count (24%, n=80) and sum (20%, n=70) fail alike. In the failures inspected, the misses
+are near misses, not confusion: counts come back 17-19 against a gold of 20, and sums are
+~10% low. The model finds matching lines but loses a few of them.
 
-*Hypothesis*: the bottleneck is keeping many small targets active across a long
-context, not retrieval or comprehension. This is the most useful signal here:
-single-fact tasks are solved, multi-item aggregation is not.
+*Hypothesis*: the bottleneck is keeping many small targets active across a long context,
+not retrieval or comprehension. This is the most useful signal here: single-fact tasks are
+solved, multi-item aggregation is not.
 
-## 2. Single-evidence tasks are solved up to 3.6M (observed)
+## 2. The aggregation failure is not positional (observed)
 
-- Retrieval: **99% [96, 100], n=150** (100% at every length bin from 128k to 3.6M).
-- Multi-hop: **99% [97, 100], n=285**; k=4 at 1M **100% [87, 100] n=25**, at 3.6M
-  **100% [76, 100] n=12**.
-- A separate retrieval probe at **3,944,495 input tokens** answered correctly in
-  129.5 s, so the usable window was verified to the top of the documented 4M.
-- Distractor robustness (near-duplicates, revisions, negations): **100% [94, 100], n=59**.
-- State tracking (scattered set/incr/delete): **100% [94, 100], n=59**.
+Pooled by depth: start (0%) **8/40 = 20% [10, 35]** vs end (100%) **9/40 = 22% [12, 38]**,
+two-proportion p=0.785. The failure is spread evenly, which supports the multi-target
+hypothesis above rather than a lost-in-the-middle explanation.
 
-The only multi-hop misses are two malformed final answers (a chain node instead
-of the final code; a code with extra digits appended), not lost references.
+## 3. Retrieval and multi-hop are at ceiling (observed)
 
-## 3. A small position effect at the end of the context (observed, weak)
+- Retrieval: **149/150 = 99% [96, 100]**; 100% at every length bin from 128k to 3.6M.
+- Multi-hop: **283/285 = 99% [97, 100]**; at 2M and above **30/30**.
+- At 2M and above: retrieval **15/15**, multi-hop **30/30**.
+- A separate retrieval probe at **3,944,495 input tokens** answered correctly in 129.5 s,
+  so the usable window was verified to the top of the documented 4M.
 
-Multi-hop pooled by depth: start (0%) **100% [95, 100] n=75** vs end (100%)
-**95% [87, 98] n=75**, two-proportion p=0.043. Retrieval shows no depth effect
-(98% vs 98%). With one borderline p-value and n=75, treat this as a hint, not a
-trend.
+The two multi-hop misses are malformed final answers (a chain node instead of the final
+code; a code with extra digits appended), not lost references.
 
-## 4. Instruction retention is rule-dependent, and one rule is ambiguous (observed)
+No depth effect survives the final sample: multi-hop depth 0% **75/75** vs depth 100%
+**73/75**, p=0.155; retrieval p=0.314.
 
-| rule | accuracy | n |
-|---|---|---|
-| wrap in `<<...>>` | 100% | 14 |
-| prefix `ID: ` | 100% | 15 |
-| lowercase, "letters and digits only" | **12%** | 17 |
-| wrap in `[...]` | 100% | 13 |
+## 4. Distractors and state tracking are clean, but only to 512k (observed)
 
-The lowercase rule fails because the model answers `kuk3533` where the value is
-`KUK-3533`: it reads "letters and digits only" as "drop the hyphen". That is a
-defensible reading of my rule, so this cell measures a spec ambiguity more than
-retention. The three unambiguous rules are retained 100% even at 512k.
+- Near-duplicate decoys, outdated revisions, negations: **59/59 = 100% [94, 100]**.
+- Scattered set / increment / delete updates: **59/59 = 100% [94, 100]**.
 
-## 5. The document beats the model's memory (observed)
+Both families ran at 32k, 128k and 512k only - not at 1M or beyond.
 
-Counterfactual probe, 60 items in three groups, 128k/512k/1M, depths 0-100%:
+## 5. The document wins over memory, at ceiling (observed)
 
-- Document contradicts a well-known fact: **100% [98, 100] n=150** answered the
-  document's value; **0%** answered from memory.
-- Same document with the true fact (retrieval control): **100% [98, 100] n=150**.
-- Same question with no document (parametric): **93% [88, 96] n=150**.
+Counterfactual probe: 60 items in three groups, each reused across placements (40 items at
+128k x 3 depths, 20 at 512k, 10 at 1M), in three conditions. n=150 per condition is
+60 items x placements, so the Wilson intervals (which assume independence) are optimistic.
 
-So context-following is essentially perfect and is *better* than memory: the
-7-point gap between 99% and 93% is where Savant's memorised knowledge is weaker
-than what it can read. No depth or length dependence was visible in the conflict
-condition.
+- Contradicting document: **150/150** answered the document's value, **0%** from memory.
+- Non-conflicting document (retrieval control): **150/150**.
+- No document (parametric control): **140/150 = 93% [88, 96]**.
+
+Two caveats: 100% is a ceiling, so the probe cannot tell "good" from "perfect"; and the
+non-conflicting control contains the answer, so the gap to the no-document control is not a
+clean memory comparison. What is supported: Savant follows a provided document and does not
+override it with memorised facts at these lengths.
 
 ## Limitations
 
 - Synthetic tasks with realistic corpora, not real user documents.
-- n is 5 per cell at short lengths but 2-3 at 2M/3.6M, so long-length cells have
-  wide intervals; no trend is claimed beyond what the intervals support.
+- n is 5 per cell at short lengths but 2-3 at 2M/3.6M; long-length intervals are wide.
+- Not every family ran at every length (distractor, state and instruction: to 512k only).
 - One fixed prompt template per family, never tuned on results.
-- Savant fixes temperature at 1 and always reasons, so repeated calls vary even
-  though the tasks are deterministic.
-- The counterfactual set is 60 hand-written items probing common priors.
-- Numeric answers are re-scored with a tolerant parser (unit suffixes like
-  "10 months" count as 10); raw answers stay in `eval/results.jsonl`.
-- A decoy log line could reuse the target host in a small fraction (~3%) of the
-  earliest aggregation tasks; the generator now excludes it.
+- Savant fixes temperature at 1 and always reasons, so repeated calls vary.
+- Instruction retention is excluded from the headline: three unambiguous rules were
+  followed 100% (n=42), but the fourth rule's wording was ambiguous (the model dropped a
+  hyphen), so its 12% is a flawed test rather than a retention failure.
+- The minimal-evidence bisect is implemented (`blindspot bisect`) but was not run.
+- Numeric answers are re-scored with a tolerant parser; raw answers stay in
+  `eval/results.jsonl`.
+- A decoy log line could reuse the target host in a small fraction (~3%) of the earliest
+  aggregation tasks; the generator now excludes it.
