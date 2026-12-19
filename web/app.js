@@ -304,10 +304,11 @@
       const map = new Map();
       cf.filter((c) => condition(c) === condition_).forEach((c) => {
         const key = `${c.length_bin}|${c.depth}`;
-        const cur = map.get(key) || { length: c.length_bin, depth: c.depth, n: 0, ok: 0, mem: 0 };
+        const cur = map.get(key) || { length: c.length_bin, depth: c.depth, n: 0, ok: 0, mem: 0, memN: 0 };
         cur.n += c.n;
         cur.ok += c.correct;
-        cur.mem += (c.from_memory || 0) * c.n;
+        cur.mem += (c.from_memory || 0) * (c.answer_kind_n || 0);
+        cur.memN += c.answer_kind_n || 0;
         map.set(key, cur);
       });
       return [...map.values()];
@@ -332,7 +333,10 @@
 
     const sum = (rows, key) => rows.reduce((a, r) => a + r[key], 0);
     const rate = (rows) => (rows.length ? sum(rows, "ok") / sum(rows, "n") : null);
-    const memory = (rows) => (rows.length ? sum(rows, "mem") / sum(rows, "n") : null);
+    const memory = (rows) => {
+      const denom = rows.reduce((a, r) => a + (r.memN || 0), 0);
+      return denom ? rows.reduce((a, r) => a + r.mem, 0) / denom : null;
+    };
     const stat = (label, value, note) =>
       `<div class="stat"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
     side.innerHTML =

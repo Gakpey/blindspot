@@ -196,8 +196,19 @@ def aggregate(records: list[dict], *, model: str = "", base_url: str = "") -> di
                 "first_ts": min((r.get("ts") or "") for r in rows),
                 **(
                     {
-                        "followed_document": sum(1 for r in rows if r.get("answer_kind") == "conflict") / len(rows),
-                        "from_memory": sum(1 for r in rows if r.get("answer_kind") == "truth") / len(rows),
+                        "followed_document": (
+                            sum(1 for r in rows if r.get("answer_kind") == "conflict")
+                            / max(1, sum(1 for r in rows if r.get("answer_kind")))
+                            if any(r.get("answer_kind") for r in rows)
+                            else None
+                        ),
+                        "from_memory": (
+                            sum(1 for r in rows if r.get("answer_kind") == "truth")
+                            / max(1, sum(1 for r in rows if r.get("answer_kind")))
+                            if any(r.get("answer_kind") for r in rows)
+                            else None
+                        ),
+                        "answer_kind_n": sum(1 for r in rows if r.get("answer_kind")),
                         "group": rows[0].get("group"),
                         "condition": rows[0].get("condition"),
                     }
