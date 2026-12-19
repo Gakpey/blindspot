@@ -53,8 +53,8 @@ evidence** (bisect the context while the answer stays correct).
    **22% [16, 29] n=150** pooled; 36% at 32k, 7-12% at 256k-1M. Misses are near misses
    (19 against a gold of 20; sums ~10% low), so the model finds the lines but loses a few.
    Single-fact tasks are solved, multi-item aggregation is not.
-2. **Single-evidence tasks are solved to 3.6M.** Retrieval **99% [95, 100] n=150**,
-   multi-hop **98% [96, 99] n=285**, distractors **100% [94, 100] n=59**, state tracking
+2. **Single-evidence tasks are solved to 3.6M.** Retrieval **99% [96, 100] n=150**,
+   multi-hop **99% [97, 100] n=285**, distractors **100% [94, 100] n=59**, state tracking
    **100% [94, 100] n=59**.
 3. **A weak position effect at the end of the context.** Multi-hop at depth 0%: **100%
    [95, 100] n=75**; at 100%: **95% [87, 98] n=75** (p=0.043). One borderline test, treat
@@ -70,9 +70,9 @@ evidence** (bisect the context while the answer stays correct).
 
 60 counterfactual items (world facts, code constants, common numbers), three conditions.
 With a contradicting document: **100% [98, 100] n=150** answered the document's value,
-0% from memory. With a non-conflicting document: **99% [96, 100] n=150**. Without a
+0% from memory. With a non-conflicting document: **100% [98, 100] n=150**. Without a
 document: **93% [88, 96] n=150**. Context-following is essentially perfect, and reading
-beats the model's own recall by ~6 points.
+beats the model's own recall by ~7 points.
 
 ## Reuse it on another model, and diff versions
 

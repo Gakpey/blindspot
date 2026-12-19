@@ -24,9 +24,9 @@ single-fact tasks are solved, multi-item aggregation is not.
 
 ## 2. Single-evidence tasks are solved up to 3.6M (observed)
 
-- Retrieval: **99% [95, 100], n=150** (100% at every length bin from 128k to 3.6M).
-- Multi-hop: **98% [96, 99], n=285**; k=4 at 1M **100% [87, 100] n=25**, at 3.6M
-  **100% [51, 100] n=4**.
+- Retrieval: **99% [96, 100], n=150** (100% at every length bin from 128k to 3.6M).
+- Multi-hop: **99% [97, 100], n=285**; k=4 at 1M **100% [87, 100] n=25**, at 3.6M
+  **100% [76, 100] n=12**.
 - Distractor robustness (near-duplicates, revisions, negations): **100% [94, 100], n=59**.
 - State tracking (scattered set/incr/delete): **100% [94, 100], n=59**.
 
@@ -60,7 +60,7 @@ Counterfactual probe, 60 items in three groups, 128k/512k/1M, depths 0-100%:
 
 - Document contradicts a well-known fact: **100% [98, 100] n=150** answered the
   document's value; **0%** answered from memory.
-- Same document with the true fact (retrieval control): **99% [96, 100] n=150**.
+- Same document with the true fact (retrieval control): **100% [98, 100] n=150**.
 - Same question with no document (parametric): **93% [88, 96] n=150**.
 
 So context-following is essentially perfect and is *better* than memory: the
