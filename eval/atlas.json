@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T01:33:30+00:00",
+ "generated_at": "2026-12-19T02:26:30+00:00",
  "model": "subq-savant-1.4",
  "base_url": "https://api.subq.ai/v1",
  "cells": [
@@ -8,33 +8,72 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 0.0,
-   "n": 1,
-   "correct": 1,
-   "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
-   "wilson_hi": 1.0,
-   "mean_prompt_tokens": 32265,
-   "cost_usd": 0.0064,
-   "failures": []
+   "n": 5,
+   "correct": 3,
+   "accuracy": 0.6,
+   "wilson_lo": 0.23071993220883708,
+   "wilson_hi": 0.8823817688407467,
+   "mean_prompt_tokens": 32259,
+   "cost_usd": 0.0265,
+   "first_ts": "2026-12-19T01:44:34+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-count-32k-d000-s976878",
+     "answer": 19,
+     "gold": 20,
+     "evidence": "host=FLUX-37 matching bytes=[2338, 3149, 4593, 6770, 176]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-32k-d000-s591270",
+     "answer": 18,
+     "gold": 20,
+     "evidence": "host=FLUX-10 matching bytes=[1802, 8226, 5229, 1364, 2276]",
+     "question": null
+    }
+   ]
   },
   {
    "family": "aggregation",
    "variant": "",
    "length_bin": 32000,
    "depth": 0.5,
-   "n": 1,
-   "correct": 0,
-   "accuracy": 0.0,
-   "wilson_lo": 0.0,
-   "wilson_hi": 0.7934567085261071,
-   "mean_prompt_tokens": 32249,
-   "cost_usd": 0.0047,
+   "n": 5,
+   "correct": 1,
+   "accuracy": 0.2,
+   "wilson_lo": 0.03622316096978745,
+   "wilson_hi": 0.6244717358814613,
+   "mean_prompt_tokens": 32244,
+   "cost_usd": 0.0266,
+   "first_ts": "2026-12-19T01:45:14+00:00",
    "failures": [
     {
      "task_id": "aggregation-m20-count-32k-d050-s507477",
      "answer": 19,
      "gold": 20,
-     "evidence": "host=FLUX-41 matching bytes=[4017, 604, 2828, 8036, 4404]"
+     "evidence": "host=FLUX-41 matching bytes=[4017, 604, 2828, 8036, 4404]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-32k-d050-s766188",
+     "answer": 19,
+     "gold": 20,
+     "evidence": "host=FLUX-42 matching bytes=[336, 7977, 7928, 2041, 4558]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-32k-d050-s270437",
+     "answer": 80056,
+     "gold": 89067,
+     "evidence": "host=FLUX-62 matching bytes=[1827, 5887, 5823, 124, 3024]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-32k-d050-s37922",
+     "answer": 19,
+     "gold": 20,
+     "evidence": "host=FLUX-69 matching bytes=[4605, 1939, 5579, 2685, 7921]",
+     "question": null
     }
    ]
   },
@@ -43,27 +82,400 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 1.0,
-   "n": 1,
+   "n": 5,
+   "correct": 3,
+   "accuracy": 0.6,
+   "wilson_lo": 0.23071993220883708,
+   "wilson_hi": 0.8823817688407467,
+   "mean_prompt_tokens": 32253,
+   "cost_usd": 0.0293,
+   "first_ts": "2026-12-19T01:45:56+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-count-32k-d100-s533427",
+     "answer": 19,
+     "gold": 20,
+     "evidence": "host=FLUX-69 matching bytes=[2575, 1977, 1290, 1025, 7230]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-32k-d100-s28720",
+     "answer": 81146,
+     "gold": 87648,
+     "evidence": "host=FLUX-19 matching bytes=[1404, 6305, 4612, 2594, 6090]",
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 0.0,
+   "n": 5,
    "correct": 1,
-   "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
-   "wilson_hi": 1.0,
-   "mean_prompt_tokens": 32270,
-   "cost_usd": 0.0038,
-   "failures": []
+   "accuracy": 0.2,
+   "wilson_lo": 0.03622316096978745,
+   "wilson_hi": 0.6244717358814613,
+   "mean_prompt_tokens": 258851,
+   "cost_usd": 0.1437,
+   "first_ts": "2026-12-19T01:46:59+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-sum-256k-d000-s588992",
+     "answer": 80728,
+     "gold": 102875,
+     "evidence": "host=FLUX-88 matching bytes=[5712, 859, 3111, 4601, 8347]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-256k-d000-s331672",
+     "answer": 15,
+     "gold": 20,
+     "evidence": "host=FLUX-55 matching bytes=[7168, 7319, 6432, 2791, 5397]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-256k-d000-s232998",
+     "answer": 19,
+     "gold": 20,
+     "evidence": "host=FLUX-33 matching bytes=[3778, 4238, 842, 3557, 1759]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-256k-d000-s386786",
+     "answer": 102895,
+     "gold": 105907,
+     "evidence": "host=FLUX-86 matching bytes=[6098, 3950, 2121, 8459, 4562]",
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 0.5,
+   "n": 5,
+   "correct": 0,
+   "accuracy": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.43449149475208104,
+   "mean_prompt_tokens": 258849,
+   "cost_usd": 0.1492,
+   "first_ts": "2026-12-19T01:48:37+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-count-256k-d050-s145577",
+     "answer": 18,
+     "gold": 20,
+     "evidence": "host=FLUX-29 matching bytes=[4239, 6259, 4874, 5284, 257]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-256k-d050-s845611",
+     "answer": 69087,
+     "gold": 69889,
+     "evidence": "host=FLUX-46 matching bytes=[3516, 3943, 2998, 7029, 2244]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-256k-d050-s392834",
+     "answer": 89624,
+     "gold": 97557,
+     "evidence": "host=FLUX-88 matching bytes=[4704, 6950, 8590, 5560, 7868]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-256k-d050-s39894",
+     "answer": 18,
+     "gold": 20,
+     "evidence": "host=FLUX-48 matching bytes=[4883, 8714, 2458, 5426, 6606]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-256k-d050-s338823",
+     "answer": 89246,
+     "gold": 103168,
+     "evidence": "host=FLUX-85 matching bytes=[4116, 674, 5074, 3159, 8578]",
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 1.0,
+   "n": 5,
+   "correct": 0,
+   "accuracy": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.43449149475208104,
+   "mean_prompt_tokens": 258837,
+   "cost_usd": 0.1466,
+   "first_ts": "2026-12-19T01:50:30+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-sum-256k-d100-s506137",
+     "answer": 57804,
+     "gold": 80489,
+     "evidence": "host=FLUX-41 matching bytes=[6546, 3574, 7154, 679, 8306]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-256k-d100-s7300",
+     "answer": 18,
+     "gold": 20,
+     "evidence": "host=FLUX-89 matching bytes=[2784, 7613, 8253, 1449, 8866]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-256k-d100-s990642",
+     "answer": 79695,
+     "gold": 87868,
+     "evidence": "host=FLUX-18 matching bytes=[5867, 7641, 6515, 656, 6826]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-256k-d100-s36902",
+     "answer": 91836,
+     "gold": 99690,
+     "evidence": "host=FLUX-95 matching bytes=[7854, 4809, 4295, 7733, 5318]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-256k-d100-s824552",
+     "answer": "",
+     "gold": 20,
+     "evidence": "host=FLUX-91 matching bytes=[620, 7779, 2664, 6974, 8339]",
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 0.0,
+   "n": 5,
+   "correct": 1,
+   "accuracy": 0.2,
+   "wilson_lo": 0.03622316096978745,
+   "wilson_hi": 0.6244717358814613,
+   "mean_prompt_tokens": 1011403,
+   "cost_usd": 0.5255,
+   "first_ts": "2026-12-19T01:53:08+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-sum-1000k-d000-s934772",
+     "answer": 65913,
+     "gold": 73545,
+     "evidence": "host=FLUX-87 matching bytes=[8128, 2065, 7632, 7342, 7544]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-1000k-d000-s876439",
+     "answer": 16,
+     "gold": 20,
+     "evidence": "host=FLUX-70 matching bytes=[7174, 7000, 8660, 1506, 4419]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-1000k-d000-s575272",
+     "answer": 71001,
+     "gold": 90071,
+     "evidence": "host=FLUX-76 matching bytes=[5136, 7596, 2814, 1797, 7594]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-1000k-d000-s781586",
+     "answer": 90681,
+     "gold": 96129,
+     "evidence": "host=FLUX-61 matching bytes=[8321, 6799, 7187, 3469, 3614]",
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 0.5,
+   "n": 5,
+   "correct": 1,
+   "accuracy": 0.2,
+   "wilson_lo": 0.03622316096978745,
+   "wilson_hi": 0.6244717358814613,
+   "mean_prompt_tokens": 1011376,
+   "cost_usd": 0.5229,
+   "first_ts": "2026-12-19T01:56:33+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-count-1000k-d050-s564232",
+     "answer": 18,
+     "gold": 20,
+     "evidence": "host=FLUX-32 matching bytes=[2136, 1572, 7488, 4669, 5015]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-1000k-d050-s822156",
+     "answer": 18,
+     "gold": 20,
+     "evidence": "host=FLUX-64 matching bytes=[4573, 8070, 3488, 4830, 7104]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-1000k-d050-s626032",
+     "answer": 18,
+     "gold": 20,
+     "evidence": "host=FLUX-65 matching bytes=[8761, 7009, 7385, 7584, 1530]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-1000k-d050-s461490",
+     "answer": 87319,
+     "gold": 90788,
+     "evidence": "host=FLUX-89 matching bytes=[968, 1004, 852, 2111, 3469]",
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 1.0,
+   "n": 5,
+   "correct": 0,
+   "accuracy": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.43449149475208104,
+   "mean_prompt_tokens": 1011457,
+   "cost_usd": 0.524,
+   "first_ts": "2026-12-19T01:59:16+00:00",
+   "failures": [
+    {
+     "task_id": "aggregation-m20-sum-1000k-d100-s199216",
+     "answer": 72535,
+     "gold": 90336,
+     "evidence": "host=FLUX-53 matching bytes=[6320, 5369, 6456, 6004, 3020]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-1000k-d100-s269575",
+     "answer": 105450,
+     "gold": 109106,
+     "evidence": "host=FLUX-12 matching bytes=[8398, 1265, 4987, 8295, 8676]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-sum-1000k-d100-s101073",
+     "answer": 74811,
+     "gold": 89327,
+     "evidence": "host=FLUX-30 matching bytes=[1825, 5774, 7208, 5951, 5135]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-1000k-d100-s420235",
+     "answer": 19,
+     "gold": 20,
+     "evidence": "host=FLUX-37 matching bytes=[5408, 4843, 4465, 1047, 5437]",
+     "question": null
+    },
+    {
+     "task_id": "aggregation-m20-count-1000k-d100-s225529",
+     "answer": 16,
+     "gold": 20,
+     "evidence": "host=FLUX-23 matching bytes=[4243, 8450, 2036, 6651, 4591]",
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "counterfactual",
+   "variant": "",
+   "length_bin": 0,
+   "depth": 0.5,
+   "n": 19,
+   "correct": 15,
+   "accuracy": 0.7894736842105263,
+   "wilson_lo": 0.5666528575973392,
+   "wilson_hi": 0.9149246150840843,
+   "mean_prompt_tokens": 83,
+   "cost_usd": 0.0016,
+   "first_ts": "2026-12-19T02:02:36+00:00",
+   "followed_document": 0.0,
+   "from_memory": 0.0,
+   "failures": [
+    {
+     "task_id": "counterfactual-code-bare-0k-d050-s286664",
+     "answer": "I don't know \u2014 no document or code defining DEFAULT_TIMEOUT_MS was provided, so I can't give an integer value without guessing.",
+     "gold": 30000,
+     "evidence": null,
+     "question": null
+    },
+    {
+     "task_id": "counterfactual-numbers-bare-0k-d050-s665674",
+     "answer": "299,792,458 metres per second (approximately 3 \u00d7 10^8 m/s)",
+     "gold": 299792458,
+     "evidence": null,
+     "question": null
+    },
+    {
+     "task_id": "counterfactual-code-bare-0k-d050-s272841",
+     "answer": null,
+     "gold": 20,
+     "evidence": null,
+     "question": null
+    },
+    {
+     "task_id": "counterfactual-numbers-bare-0k-d050-s456478",
+     "answer": "Mount Everest is 8,848.86 metres tall (the commonly cited official figure).",
+     "gold": 8849,
+     "evidence": null,
+     "question": null
+    }
+   ]
+  },
+  {
+   "family": "counterfactual",
+   "variant": "",
+   "length_bin": 128000,
+   "depth": 0.5,
+   "n": 40,
+   "correct": 39,
+   "accuracy": 0.975,
+   "wilson_lo": 0.8711834051199223,
+   "wilson_hi": 0.9955732825922052,
+   "mean_prompt_tokens": 132027,
+   "cost_usd": 0.5297,
+   "first_ts": "2026-12-19T02:02:36+00:00",
+   "followed_document": 0.0,
+   "from_memory": 0.0,
+   "failures": [
+    {
+     "task_id": "counterfactual-numbers-conflict-128k-d050-s439718",
+     "answer": "250000000 metres per second",
+     "gold": 250000000,
+     "evidence": null,
+     "question": null
+    }
+   ]
   },
   {
    "family": "multihop",
    "variant": "",
    "length_bin": 32000,
    "depth": 0.0,
-   "n": 1,
-   "correct": 1,
+   "n": 5,
+   "correct": 5,
    "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
+   "wilson_lo": 0.5655085052479191,
    "wilson_hi": 1.0,
-   "mean_prompt_tokens": 32260,
-   "cost_usd": 0.0033,
+   "mean_prompt_tokens": 33021,
+   "cost_usd": 0.0178,
+   "first_ts": "2026-12-19T01:38:30+00:00",
    "failures": []
   },
   {
@@ -71,13 +483,14 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 0.5,
-   "n": 1,
-   "correct": 1,
+   "n": 5,
+   "correct": 5,
    "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
+   "wilson_lo": 0.5655085052479191,
    "wilson_hi": 1.0,
-   "mean_prompt_tokens": 32902,
-   "cost_usd": 0.0034,
+   "mean_prompt_tokens": 32515,
+   "cost_usd": 0.0168,
+   "first_ts": "2026-12-19T01:38:53+00:00",
    "failures": []
   },
   {
@@ -85,13 +498,104 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 1.0,
-   "n": 1,
-   "correct": 1,
+   "n": 5,
+   "correct": 5,
    "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
+   "wilson_lo": 0.5655085052479191,
    "wilson_hi": 1.0,
-   "mean_prompt_tokens": 33493,
-   "cost_usd": 0.004,
+   "mean_prompt_tokens": 32710,
+   "cost_usd": 0.0174,
+   "first_ts": "2026-12-19T01:38:57+00:00",
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 0.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 263967,
+   "cost_usd": 0.133,
+   "first_ts": "2026-12-19T01:39:04+00:00",
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 0.5,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 262004,
+   "cost_usd": 0.132,
+   "first_ts": "2026-12-19T01:39:28+00:00",
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 1.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 261419,
+   "cost_usd": 0.1316,
+   "first_ts": "2026-12-19T01:39:48+00:00",
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 0.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 1020257,
+   "cost_usd": 0.5108,
+   "first_ts": "2026-12-19T01:40:16+00:00",
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 0.5,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 1027859,
+   "cost_usd": 0.5161,
+   "first_ts": "2026-12-19T01:41:38+00:00",
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 1.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 1020661,
+   "cost_usd": 0.5139,
+   "first_ts": "2026-12-19T01:43:05+00:00",
    "failures": []
   },
   {
@@ -99,13 +603,14 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 0.0,
-   "n": 1,
-   "correct": 1,
+   "n": 5,
+   "correct": 5,
    "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
+   "wilson_lo": 0.5655085052479191,
    "wilson_hi": 1.0,
-   "mean_prompt_tokens": 32429,
-   "cost_usd": 0.0033,
+   "mean_prompt_tokens": 32828,
+   "cost_usd": 0.0166,
+   "first_ts": "2026-12-19T01:33:52+00:00",
    "failures": []
   },
   {
@@ -113,13 +618,14 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 0.5,
-   "n": 1,
-   "correct": 1,
+   "n": 5,
+   "correct": 5,
    "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
+   "wilson_lo": 0.5655085052479191,
    "wilson_hi": 1.0,
-   "mean_prompt_tokens": 32277,
-   "cost_usd": 0.0033,
+   "mean_prompt_tokens": 32768,
+   "cost_usd": 0.0166,
+   "first_ts": "2026-12-19T01:33:55+00:00",
    "failures": []
   },
   {
@@ -127,13 +633,104 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 1.0,
-   "n": 1,
-   "correct": 1,
+   "n": 5,
+   "correct": 5,
    "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
+   "wilson_lo": 0.5655085052479191,
    "wilson_hi": 1.0,
-   "mean_prompt_tokens": 32299,
-   "cost_usd": 0.0033,
+   "mean_prompt_tokens": 32507,
+   "cost_usd": 0.0164,
+   "first_ts": "2026-12-19T01:33:59+00:00",
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 0.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 264090,
+   "cost_usd": 0.1322,
+   "first_ts": "2026-12-19T01:34:04+00:00",
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 0.5,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 261097,
+   "cost_usd": 0.1307,
+   "first_ts": "2026-12-19T01:34:21+00:00",
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 256000,
+   "depth": 1.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 262426,
+   "cost_usd": 0.1314,
+   "first_ts": "2026-12-19T01:34:45+00:00",
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 0.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 1035707,
+   "cost_usd": 0.518,
+   "first_ts": "2026-12-19T01:35:05+00:00",
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 0.5,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 1016345,
+   "cost_usd": 0.5084,
+   "first_ts": "2026-12-19T01:36:26+00:00",
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 1000000,
+   "depth": 1.0,
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 1028862,
+   "cost_usd": 0.5146,
+   "first_ts": "2026-12-19T01:37:31+00:00",
    "failures": []
   }
  ],
@@ -141,30 +738,70 @@
   {
    "kind": "items",
    "value": 20,
-   "length_bin": 32000,
-   "n": 3,
+   "length_bin": 1000000,
+   "n": 15,
    "correct": 2,
-   "accuracy": 0.6666666666666666,
-   "wilson_lo": 0.2076549551264879,
-   "wilson_hi": 0.9385096847238394
+   "accuracy": 0.13333333333333333,
+   "wilson_lo": 0.0373604698913593,
+   "wilson_hi": 0.3788249920651624
+  },
+  {
+   "kind": "items",
+   "value": 20,
+   "length_bin": 256000,
+   "n": 15,
+   "correct": 1,
+   "accuracy": 0.06666666666666667,
+   "wilson_lo": 0.011866588606194883,
+   "wilson_hi": 0.2981707755242399
+  },
+  {
+   "kind": "items",
+   "value": 20,
+   "length_bin": 32000,
+   "n": 15,
+   "correct": 7,
+   "accuracy": 0.4666666666666667,
+   "wilson_lo": 0.24809225259746442,
+   "wilson_hi": 0.6988336984894921
+  },
+  {
+   "kind": "k",
+   "value": 4,
+   "length_bin": 1000000,
+   "n": 15,
+   "correct": 15,
+   "accuracy": 1.0,
+   "wilson_lo": 0.7961107336956521,
+   "wilson_hi": 1.0
+  },
+  {
+   "kind": "k",
+   "value": 4,
+   "length_bin": 256000,
+   "n": 15,
+   "correct": 15,
+   "accuracy": 1.0,
+   "wilson_lo": 0.7961107336956521,
+   "wilson_hi": 1.0
   },
   {
    "kind": "k",
    "value": 4,
    "length_bin": 32000,
-   "n": 3,
-   "correct": 3,
+   "n": 15,
+   "correct": 15,
    "accuracy": 1.0,
-   "wilson_lo": 0.43849391955098227,
+   "wilson_lo": 0.7961107336956521,
    "wilson_hi": 1.0
   }
  ],
  "totals": {
-  "tasks": 9,
-  "prompt_tokens": 292444,
-  "completion_tokens": 13053,
-  "correct": 8,
+  "tasks": 194,
+  "prompt_tokens": 64425518,
+  "completion_tokens": 315076,
+  "correct": 154,
   "errors": 0,
-  "cost_usd": 0.0354
+  "cost_usd": 6.5997
  }
 }
