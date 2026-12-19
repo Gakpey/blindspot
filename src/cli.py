@@ -446,6 +446,15 @@ def cmd_report(args) -> int:
     for rec in records:  # a retried task keeps its last record
         latest[rec["task_id"]] = rec
     records = list(latest.values())
+    # re-score numeric answers with the tolerant parser: unit suffixes such as
+    # "10 months" are the same answer as 10. Non-numeric verifiers keep their
+    # run-time score.
+    from .score.verifiers import numeric
+
+    for rec in records:
+        if rec.get("error") or rec.get("verifier") != "numeric" or rec.get("answer") is None:
+            continue
+        rec["correct"] = numeric(rec["answer"], rec["gold"])
     out = Path(args.atlas)
     old = json.loads(out.read_text()) if out.exists() else {}
     data = atlas.aggregate(records, model=old.get("model", ""), base_url=old.get("base_url", ""))
@@ -514,11 +523,31 @@ def cmd_rerun(args) -> int:
         print("no error records")
         return 0
     cells: dict[tuple, set[str]] = {}
+    cf_errors = []
     for rec in errors:
+        if rec["family"] == "counterfactual":
+            cf_errors.append(rec)
+            continue
         key = (rec["family"], rec["length_target"], rec["depth"], rec.get("k"), rec.get("items"))
         cells.setdefault(key, set()).add(rec["task_id"])
     client = make_client(args)
     total = 0
+    if cf_errors:
+        cf_tasks = [
+            generate_cf(
+                seed=int(rec["task_id"].rsplit("-s", 1)[1]),
+                length=rec["length_target"],
+                depth=rec["depth"],
+                item_index=rec.get("item_index") or 0,
+                condition=rec.get("condition") or "conflict",
+            )
+            for rec in cf_errors
+        ]
+        print(f"retrying {len(cf_tasks)} counterfactual task(s)", flush=True)
+        if not args.dry_run:
+            total += len(
+                atlas.run_tasks(client, cf_tasks, concurrency=args.concurrency, results_path=path)
+            )
     for (family, length, depth, k, items), ids in sorted(cells.items(), key=lambda x: str(x[0])):
         params = {}
         if k:

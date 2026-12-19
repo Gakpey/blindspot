@@ -49,11 +49,30 @@ evidence** (bisect the context while the answer stays correct).
 
 ## Top findings
 
-[[FINDINGS]]
+1. **Aggregation collapses with length.** Counting/summing matching log lines:
+   **22% [16, 29] n=150** pooled; 36% at 32k, 7-12% at 256k-1M. Misses are near misses
+   (19 against a gold of 20; sums ~10% low), so the model finds the lines but loses a few.
+   Single-fact tasks are solved, multi-item aggregation is not.
+2. **Single-evidence tasks are solved to 3.6M.** Retrieval **99% [95, 100] n=150**,
+   multi-hop **98% [96, 99] n=285**, distractors **100% [94, 100] n=59**, state tracking
+   **100% [94, 100] n=59**.
+3. **A weak position effect at the end of the context.** Multi-hop at depth 0%: **100%
+   [95, 100] n=75**; at 100%: **95% [87, 98] n=75** (p=0.043). One borderline test, treat
+   as a hint.
+4. **Instruction retention is rule-dependent.** Three unambiguous formatting rules are
+   followed 100% (n=42); the "lowercase only" rule only 12% (n=17), because the model
+   drops the hyphen from `KUK-3533` - a defensible reading of an ambiguous rule.
+5. **The document beats memory.** Under contradictory documents Savant follows the
+   document **100% [98, 100] n=150** and answers from memory **0%**; parametric accuracy
+   on the same questions is **93% [88, 96] n=150**.
 
 ## Reading vs remembering
 
-[[COUNTERFACTUAL]]
+60 counterfactual items (world facts, code constants, common numbers), three conditions.
+With a contradicting document: **100% [98, 100] n=150** answered the document's value,
+0% from memory. With a non-conflicting document: **99% [96, 100] n=150**. Without a
+document: **93% [88, 96] n=150**. Context-following is essentially perfect, and reading
+beats the model's own recall by ~6 points.
 
 ## Reuse it on another model, and diff versions
 

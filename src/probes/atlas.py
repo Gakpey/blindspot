@@ -232,6 +232,8 @@ def aggregate(records: list[dict], *, model: str = "", base_url: str = "") -> di
     by_difficulty = []
     diff_groups: dict[tuple, list[dict]] = {}
     for rec in records:
+        if rec.get("error"):
+            continue
         if rec["family"] == "multihop":
             diff_groups.setdefault(("k", rec.get("k"), rec.get("length_bin")), []).append(rec)
         elif rec["family"] == "aggregation":

@@ -66,7 +66,7 @@ def findings(atlas: dict) -> str:
     if atlas.get("by_difficulty"):
         lines.append("\n## Difficulty")
         for row in atlas["by_difficulty"]:
-            if row["n"]:
+            if row["n"] and row.get("length_bin"):
                 lines.append(
                     f"- {row['kind']}={row['value']} at {row['length_bin'] // 1000}k: {_fmt(row)}"
                 )

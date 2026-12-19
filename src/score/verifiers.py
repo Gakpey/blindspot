@@ -41,12 +41,20 @@ def exact(answer, gold) -> bool:
 
 
 def numeric(answer, gold, tol: float = 0.0) -> bool:
+    def parse(value):
+        text = str(value).replace(",", "").strip()
+        try:
+            return float(text)
+        except (TypeError, ValueError):
+            match = re.search(r"[-+]?\d+(?:\.\d+)?", text)
+            return float(match.group(0)) if match else None
+
+    a = parse(answer)
     try:
-        a = float(str(answer).replace(",", "").strip())
         g = float(gold)
     except (TypeError, ValueError):
         return False
-    return abs(a - g) <= tol
+    return a is not None and abs(a - g) <= tol
 
 
 def contains(answer, gold) -> bool:
