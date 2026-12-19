@@ -219,10 +219,10 @@
   }
 
   // ----------------------------------------------------------- difficulty ---
-  function lineChart(series, { xLabel = "", yLabel = "accuracy", xFormat = (x) => x } = {}) {
-    const W = 340;
-    const H = 190;
-    const pad = { l: 38, r: 14, t: 14, b: 30 };
+  function lineChart(series, { xLabel = "", yLabel = "accuracy", xFormat = (x) => x, logX = false } = {}) {
+    const W = 620;
+    const H = 300;
+    const pad = { l: 46, r: 18, t: 34, b: 44 };
     const innerW = W - pad.l - pad.r;
     const innerH = H - pad.t - pad.b;
     const points = series.flatMap((s) => s.points);
@@ -230,29 +230,35 @@
     const xs = points.map((p) => p.x);
     const xMin = Math.min(...xs);
     const xMax = Math.max(...xs);
-    const X = (x) => pad.l + (xMax === xMin ? innerW / 2 : ((x - xMin) / (xMax - xMin)) * innerW);
+    const X = (x) => {
+      if (xMax === xMin) return pad.l + innerW / 2;
+      const t = logX
+        ? (Math.log(x) - Math.log(xMin)) / (Math.log(xMax) - Math.log(xMin))
+        : (x - xMin) / (xMax - xMin);
+      return pad.l + t * innerW;
+    };
     const Y = (y) => pad.t + (1 - y) * innerH;
     let svg = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
     [0, 0.25, 0.5, 0.75, 1].forEach((g) => {
       svg += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#1f232a"/>`;
-      svg += `<text x="${pad.l - 7}" y="${Y(g) + 3}" fill="#5b606a" font-size="8" text-anchor="end" font-family="monospace">${Math.round(g * 100)}</text>`;
+      svg += `<text x="${pad.l - 9}" y="${Y(g) + 4}" fill="#5b606a" font-size="10" text-anchor="end" font-family="monospace">${Math.round(g * 100)}</text>`;
     });
     series.forEach((s) => {
       const sorted = [...s.points].sort((a, b) => a.x - b.x);
       const d = sorted.map((p, i) => `${i ? "L" : "M"}${X(p.x)},${Y(p.y)}`).join(" ");
-      svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1.6"/>`;
+      svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1.8"/>`;
       sorted.forEach((p) => {
         if (p.lo != null) {
-          svg += `<line x1="${X(p.x)}" x2="${X(p.x)}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke="${s.color}" stroke-width="1" opacity="0.55"/>`;
+          svg += `<line x1="${X(p.x)}" x2="${X(p.x)}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke="${s.color}" stroke-width="1.2" opacity="0.6"/>`;
         }
-        svg += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="2.8" fill="${s.color}"><title>${xLabel} ${xFormat(p.x)}: ${Math.round(p.y * 100)}% (n=${p.n})</title></circle>`;
+        svg += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.4" fill="${s.color}"><title>${s.label} · ${xFormat(p.x)}: ${Math.round(p.y * 100)}% (n=${p.n})</title></circle>`;
       });
     });
     [...new Set(xs)].sort((a, b) => a - b).forEach((x) => {
-      svg += `<text x="${X(x)}" y="${H - 9}" fill="#5b606a" font-size="8" text-anchor="middle" font-family="monospace">${xFormat(x)}</text>`;
+      svg += `<text x="${X(x)}" y="${H - 16}" fill="#5b606a" font-size="10" text-anchor="middle" font-family="monospace">${xFormat(x)}</text>`;
     });
-    svg += `<text x="${pad.l}" y="${H - 1}" fill="#5b606a" font-size="8" font-family="monospace">${xLabel}</text>`;
-    svg += `<text x="6" y="${pad.t + 6}" fill="#5b606a" font-size="8" font-family="monospace">${yLabel}</text>`;
+    svg += `<text x="${pad.l}" y="${H - 3}" fill="#5b606a" font-size="10" font-family="monospace">${xLabel}</text>`;
+    svg += `<text x="${pad.l}" y="20" fill="#5b606a" font-size="10" font-family="monospace">${yLabel}</text>`;
     return svg + "</svg>";
   }
 
@@ -261,30 +267,28 @@
   function renderDifficulty() {
     const container = $("#difficulty");
     container.innerHTML = "";
-    const rows = DATA.by_difficulty || [];
+    const rows = (DATA.by_difficulty || []).filter((r) => r.length_bin);
     if (!rows.length) {
       container.innerHTML = '<div class="empty-state">no difficulty data yet</div>';
       return;
     }
     const kinds = [...new Set(rows.map((r) => r.kind))];
     kinds.forEach((kind) => {
-      const kindRows = rows.filter((r) => r.kind === kind);
-      const lengths = [...new Set(kindRows.map((r) => r.length_bin))].sort((a, b) => a - b);
-      const series = lengths.map((length, i) => ({
-        label: fmtLen(length),
+      const kindRows = rows.filter((r) => r.kind === kind && r.accuracy != null);
+      const values = [...new Set(kindRows.map((r) => r.value))].sort((a, b) => a - b);
+      const series = values.map((value, i) => ({
+        label: (kind === "k" ? "hops " : "items ") + value,
         color: SERIES_COLORS[i % SERIES_COLORS.length],
         points: kindRows
-          .filter((r) => r.length_bin === length && r.accuracy != null)
-          .map((r) => ({ x: r.value, y: r.accuracy, lo: r.wilson_lo, hi: r.wilson_hi, n: r.n })),
+          .filter((r) => r.value === value)
+          .sort((a, b) => a.length_bin - b.length_bin)
+          .map((r) => ({ x: r.length_bin, y: r.accuracy, lo: r.wilson_lo, hi: r.wilson_hi, n: r.n })),
       }));
       const card = el("div", "chart-card");
       card.innerHTML =
         `<h3>${kind === "k" ? "multi-hop depth" : "aggregation size"}</h3>` +
         `<div class="caption">${series.map((s) => `<span style="color:${s.color}">■</span> ${s.label}`).join(" &nbsp; ")}</div>` +
-        lineChart(series, {
-          xLabel: kind === "k" ? "hops" : "matching items",
-          xFormat: (x) => x,
-        });
+        lineChart(series, { xLabel: "prompt length (API tokens)", xFormat: fmtLen, logX: true });
       container.append(card);
     });
   }
