@@ -160,6 +160,7 @@ docs/           savant notes, gate result, budget plan, findings, export format,
 ## Links
 
 - Repository: https://github.com/Gakpey/blindspot
+- Announcement post: https://x.com/theysayJosh/status/2134208876585103858
 
 ## Licence
 
