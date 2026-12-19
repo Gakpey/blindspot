@@ -23,13 +23,19 @@ def bin_length(tokens: int) -> int:
     return min(LENGTH_LADDER, key=lambda x: abs(x - tokens))
 
 
-def build_tasks(cell: dict, n: int) -> list:
+def build_tasks(cell: dict, n: int, template: str = "default") -> list:
     family = cell["family"]
-    params = {k: v for k, v in cell.items() if k not in ("family", "length", "depth")}
+    params = {k: v for k, v in cell.items() if k not in ("family", "length", "depth", "n")}
     tasks = []
     for i in range(n):
         seed = cell_seed(family, params, cell["length"], cell["depth"], i)
-        tasks.append(generate(family, seed=seed, length=cell["length"], depth=cell["depth"], **params))
+        task = generate(family, seed=seed, length=cell["length"], depth=cell["depth"], **params)
+        if template == "terse":
+            task.messages[0] = {
+                "role": "system",
+                "content": 'Answer from the document only. Reply as JSON: {"answer": ...}.',
+            }
+        tasks.append(task)
     return tasks
 
 
@@ -244,8 +250,9 @@ def run_cell(
     concurrency: int = 4,
     results_path: Path = DEFAULT_RESULTS,
     on_result=None,
+    template: str = "default",
 ) -> list[dict]:
-    tasks = build_tasks(cell, n)
+    tasks = build_tasks(cell, n, template=template)
     return run_tasks(
         client,
         tasks,

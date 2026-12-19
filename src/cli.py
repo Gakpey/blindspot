@@ -28,6 +28,7 @@ from .probes.counterfactual import generate as generate_cf
 from .probes.counterfactual_items import ITEMS
 from .probes.diff import diff_atlases, format_diff
 from .score.stats import proportion
+from .score.verifiers import parse_answer, verify
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "eval" / "results.jsonl"
@@ -83,14 +84,37 @@ def full_cells() -> list[dict]:
         if data.get("grid"):
             return data["grid"]
     cells = []
-    for family in FULL_FAMILIES:
-        for length in FULL_LENGTHS:
-            if length > 1_000_000 and family["family"] not in LONG_ONLY:
-                continue
-            if family["family"] in SHORT_ONLY and length > 512_000:
-                continue
-            for depth in FULL_DEPTHS:
-                cells.append({**family, "length": length, "depth": depth})
+    main = [
+        {"family": "retrieval"},
+        {"family": "multihop", "k": 2},
+        {"family": "multihop", "k": 4},
+        {"family": "aggregation", "items": 20},
+    ]
+    extra = [
+        {"family": "state"},
+        {"family": "instruction"},
+        {"family": "distractor", "decoys": 5},
+    ]
+    tiers = [
+        (32_000, [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0], 5),
+        (128_000, [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0], 5),
+        (512_000, [0.0, 0.25, 0.5, 0.75, 1.0], 5),
+        (1_000_000, [0.0, 0.25, 0.5, 0.75, 1.0], 5),
+        (2_000_000, [0.0, 0.5, 1.0], 3),
+        (3_600_000, [0.0, 0.5, 1.0], 2),
+    ]
+    for length, depths, n in tiers:
+        for family in main:
+            for depth in depths:
+                cells.append({**family, "length": length, "depth": depth, "n": n})
+    for length, depths, n in [
+        (32_000, [0.0, 0.25, 0.5, 0.75, 1.0], 5),
+        (128_000, [0.0, 0.25, 0.5, 0.75, 1.0], 5),
+        (512_000, [0.0, 0.5, 1.0], 3),
+    ]:
+        for family in extra:
+            for depth in depths:
+                cells.append({**family, "length": length, "depth": depth, "n": n})
     return cells
 
 
@@ -111,9 +135,10 @@ def _run_cells(args, cells: list[dict], *, n: int, results: Path, atlas_out: Pat
             cell_records = atlas.run_cell(
                 client,
                 cell,
-                n,
+                cell.get("n", n),
                 concurrency=args.concurrency,
                 results_path=results,
+                template=getattr(args, "template", "default"),
                 on_result=lambda rec, done, total: print(
                     f"   {done}/{total} {rec['task_id']} "
                     f"{'OK' if rec['correct'] else 'MISS'} "
@@ -426,6 +451,35 @@ def cmd_report(args) -> int:
     return 0
 
 
+def cmd_bisect(args) -> int:
+    from .probes.bisect import bisect_task
+
+    client = make_client(args)
+    length = parse_length(args.length)
+    params = {}
+    if args.k:
+        params["k"] = args.k
+    if args.items:
+        params["items"] = args.items
+    out = Path(args.out)
+    for i in range(args.n):
+        seed = cell_seed(args.family, params, length, args.depth, i)
+        task = generate(args.family, seed=seed, length=length, depth=args.depth, **params)
+        res = client.chat(task.messages, task_id=task.id, family=task.family)
+        answer, _ = parse_answer(res["text"])
+        if not verify(answer, task.gold, task.verifier):
+            print(f"skip {task.id}: not solvable at full length")
+            continue
+        result = bisect_task(client, task, results_path=out)
+        print(
+            f"{result['task_id']}: full={result['full_context_tokens']} "
+            f"smallest_sufficient={result['smallest_sufficient_tokens']} "
+            f"({result['ratio']:.0%})"
+        )
+    print(f"wrote {out}")
+    return 0
+
+
 def cmd_usage(args) -> int:
     print(json.dumps(UsageTracker().budget_state(), indent=1))
     return 0
@@ -440,6 +494,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--base-url", default=None)
         p.add_argument("--concurrency", type=int, default=4)
         p.add_argument("--max-tokens", type=int, default=None)
+        p.add_argument("--template", choices=["default", "terse"], default="default")
         p.add_argument("--results", default=str(RESULTS))
         p.add_argument("--atlas", default=str(ATLAS))
 
@@ -485,6 +540,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     usage = sub.add_parser("usage", help="show token budget state")
     usage.set_defaults(func=cmd_usage)
+
+    bisect = sub.add_parser("bisect", help="minimal-sufficient-context probe")
+    bisect.add_argument("--family", default="retrieval")
+    bisect.add_argument("--length", default="512k")
+    bisect.add_argument("--depth", type=float, default=0.5)
+    bisect.add_argument("--n", type=int, default=3)
+    bisect.add_argument("--k", type=int)
+    bisect.add_argument("--items", type=int)
+    bisect.add_argument("--out", default="eval/bisect.jsonl")
+    bisect.add_argument("--model", default=None)
+    bisect.add_argument("--base-url", default=None)
+    bisect.add_argument("--max-tokens", type=int, default=None)
+    bisect.set_defaults(func=cmd_bisect)
     return parser
 
 

@@ -1,11 +1,11 @@
 {
  "budget_tokens": 630000000,
- "input_tokens": 32937726,
+ "input_tokens": 40196944,
  "cached_input_tokens": 4224,
- "output_tokens": 41599,
- "api_calls": 99,
- "cache_hits": 6,
- "estimated_cost_usd": 3.314191,
+ "output_tokens": 65439,
+ "api_calls": 110,
+ "cache_hits": 8,
+ "estimated_cost_usd": 4.052033,
  "by_family": {
   "retrieval": {
    "input_tokens": 19935876,
@@ -13,14 +13,14 @@
    "calls": 49
   },
   "multihop": {
-   "input_tokens": 12741228,
-   "output_tokens": 16215,
-   "calls": 41
+   "input_tokens": 19871417,
+   "output_tokens": 25727,
+   "calls": 48
   },
   "aggregation": {
-   "input_tokens": 193553,
-   "output_tokens": 21789,
-   "calls": 6
+   "input_tokens": 322582,
+   "output_tokens": 36117,
+   "calls": 10
   },
   "counterfactual": {
    "input_tokens": 67069,
@@ -1496,7 +1496,189 @@
    "cost_usd": 0.103334,
    "length_target": 1000000,
    "depth": 0.5
+  },
+  {
+   "ts": "2026-12-19T01:42:34+00:00",
+   "task_id": "multihop-k4-1000k-d050-s694901",
+   "family": "multihop",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 1015414,
+   "cached_tokens": 0,
+   "completion_tokens": 241,
+   "latency_s": 55.987,
+   "cache_hit": false,
+   "cost_usd": 0.101662,
+   "length_target": 1000000,
+   "depth": 0.5
+  },
+  {
+   "ts": "2026-12-19T01:42:59+00:00",
+   "task_id": "multihop-k4-1000k-d050-s210646",
+   "family": "multihop",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 1011469,
+   "cached_tokens": 0,
+   "completion_tokens": 2173,
+   "latency_s": 52.572,
+   "cache_hit": false,
+   "cost_usd": 0.102233,
+   "length_target": 1000000,
+   "depth": 0.5
+  },
+  {
+   "ts": "2026-12-19T01:43:33+00:00",
+   "task_id": "multihop-k4-1000k-d100-s902815",
+   "family": "multihop",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 1015555,
+   "cached_tokens": 0,
+   "completion_tokens": 82,
+   "latency_s": 26.78,
+   "cache_hit": false,
+   "cost_usd": 0.101597,
+   "length_target": 1000000,
+   "depth": 1.0
+  },
+  {
+   "ts": "2026-12-19T01:43:42+00:00",
+   "task_id": "multihop-k4-1000k-d100-s924853",
+   "family": "multihop",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 1049280,
+   "cached_tokens": 0,
+   "completion_tokens": 1684,
+   "latency_s": 36.337,
+   "cache_hit": false,
+   "cost_usd": 0.10577,
+   "length_target": 1000000,
+   "depth": 1.0
+  },
+  {
+   "ts": "2026-12-19T01:43:57+00:00",
+   "task_id": "multihop-k4-1000k-d100-s221619",
+   "family": "multihop",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 1011320,
+   "cached_tokens": 0,
+   "completion_tokens": 2025,
+   "latency_s": 51.127,
+   "cache_hit": false,
+   "cost_usd": 0.102144,
+   "length_target": 1000000,
+   "depth": 1.0
+  },
+  {
+   "ts": "2026-12-19T01:44:20+00:00",
+   "task_id": "multihop-k4-1000k-d100-s540166",
+   "family": "multihop",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 1011560,
+   "cached_tokens": 0,
+   "completion_tokens": 3233,
+   "latency_s": 73.49,
+   "cache_hit": false,
+   "cost_usd": 0.102773,
+   "length_target": 1000000,
+   "depth": 1.0
+  },
+  {
+   "ts": "2026-12-19T01:44:33+00:00",
+   "task_id": "multihop-k4-1000k-d100-s891236",
+   "family": "multihop",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 1015591,
+   "cached_tokens": 0,
+   "completion_tokens": 74,
+   "latency_s": 59.766,
+   "cache_hit": false,
+   "cost_usd": 0.101596,
+   "length_target": 1000000,
+   "depth": 1.0
+  },
+  {
+   "ts": "2026-12-19T01:44:34+00:00",
+   "task_id": "aggregation-m20-sum-32k-d000-s566779",
+   "family": "aggregation",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 32265,
+   "cached_tokens": 0,
+   "completion_tokens": 6328,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "cost_usd": 0.0,
+   "length_target": 32000,
+   "depth": 0.0
+  },
+  {
+   "ts": "2026-12-19T01:44:48+00:00",
+   "task_id": "aggregation-m20-count-32k-d000-s976878",
+   "family": "aggregation",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 32265,
+   "cached_tokens": 0,
+   "completion_tokens": 2650,
+   "latency_s": 14.502,
+   "cache_hit": false,
+   "cost_usd": 0.004551,
+   "length_target": 32000,
+   "depth": 0.0
+  },
+  {
+   "ts": "2026-12-19T01:45:03+00:00",
+   "task_id": "aggregation-m20-sum-32k-d000-s17349",
+   "family": "aggregation",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 32256,
+   "cached_tokens": 0,
+   "completion_tokens": 2188,
+   "latency_s": 29.54,
+   "cache_hit": false,
+   "cost_usd": 0.00432,
+   "length_target": 32000,
+   "depth": 0.0
+  },
+  {
+   "ts": "2026-12-19T01:45:14+00:00",
+   "task_id": "aggregation-m20-count-32k-d000-s591270",
+   "family": "aggregation",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 32245,
+   "cached_tokens": 0,
+   "completion_tokens": 6694,
+   "latency_s": 39.86,
+   "cache_hit": false,
+   "cost_usd": 0.006572,
+   "length_target": 32000,
+   "depth": 0.0
+  },
+  {
+   "ts": "2026-12-19T01:45:14+00:00",
+   "task_id": "aggregation-m20-sum-32k-d000-s299221",
+   "family": "aggregation",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 32263,
+   "cached_tokens": 0,
+   "completion_tokens": 2796,
+   "latency_s": 40.031,
+   "cache_hit": false,
+   "cost_usd": 0.004624,
+   "length_target": 32000,
+   "depth": 0.0
+  },
+  {
+   "ts": "2026-12-19T01:45:14+00:00",
+   "task_id": "aggregation-m20-count-32k-d050-s507477",
+   "family": "aggregation",
+   "model": "subq-savant-1.4",
+   "prompt_tokens": 32249,
+   "cached_tokens": 0,
+   "completion_tokens": 2900,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "cost_usd": 0.0,
+   "length_target": 32000,
+   "depth": 0.5
   }
  ],
- "updated_at": "2026-12-19T01:42:08+00:00"
+ "updated_at": "2026-12-19T01:45:14+00:00"
 }
