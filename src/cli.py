@@ -442,6 +442,10 @@ def cmd_diff(args) -> int:
 
 def cmd_report(args) -> int:
     records = [json.loads(line) for line in Path(args.results).read_text().splitlines() if line.strip()]
+    latest = {}
+    for rec in records:  # a retried task keeps its last record
+        latest[rec["task_id"]] = rec
+    records = list(latest.values())
     out = Path(args.atlas)
     old = json.loads(out.read_text()) if out.exists() else {}
     data = atlas.aggregate(records, model=old.get("model", ""), base_url=old.get("base_url", ""))
@@ -498,6 +502,47 @@ def cmd_cf(args) -> int:
             f"{row['group']:<8} {row['condition']:<8} n={row['n']:<3} "
             f"acc={(row['accuracy'] or 0):.2f} [{row['wilson_lo']:.2f},{row['wilson_hi']:.2f}]{extra}"
         )
+    return 0
+
+
+def cmd_rerun(args) -> int:
+    """Retry only the tasks that ended in an error (429, timeout, ...)."""
+    path = Path(args.results)
+    records = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    errors = [r for r in records if r.get("error")]
+    if not errors:
+        print("no error records")
+        return 0
+    cells: dict[tuple, set[str]] = {}
+    for rec in errors:
+        key = (rec["family"], rec["length_target"], rec["depth"], rec.get("k"), rec.get("items"))
+        cells.setdefault(key, set()).add(rec["task_id"])
+    client = make_client(args)
+    total = 0
+    for (family, length, depth, k, items), ids in sorted(cells.items(), key=lambda x: str(x[0])):
+        params = {}
+        if k:
+            params["k"] = k
+        if items:
+            params["items"] = items
+        wanted = {task_id.rsplit("-s", 1)[1] for task_id in ids}
+        tasks = []
+        for index in range(args.max_index):
+            seed = cell_seed(family, params, length, depth, index)
+            if str(seed) in wanted:
+                tasks.append(generate(family, seed=seed, length=length, depth=depth, **params))
+        if not tasks:
+            continue
+        print(f"retrying {len(tasks)} task(s): {family} {length // 1000}k d{int(depth * 100)}", flush=True)
+        if args.dry_run:
+            for task in tasks:
+                print(f"  would retry {task.id}")
+            continue
+        results = atlas.run_tasks(
+            client, tasks, concurrency=args.concurrency, results_path=path
+        )
+        total += len(results)
+    print(f"retried {total} tasks; {args.results} now has recovery records (the last record per task id wins)")
     return 0
 
 
@@ -561,6 +606,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     usage = sub.add_parser("usage", help="show token budget state")
     usage.set_defaults(func=cmd_usage)
+
+    rerun = sub.add_parser("rerun", help="retry tasks that ended in an error")
+    rerun.add_argument("--results", default=str(RESULTS))
+    rerun.add_argument("--concurrency", type=int, default=1)
+    rerun.add_argument("--max-index", type=int, default=10)
+    rerun.add_argument("--dry-run", action="store_true")
+    rerun.add_argument("--model", default=None)
+    rerun.add_argument("--base-url", default=None)
+    rerun.add_argument("--max-tokens", type=int, default=None)
+    rerun.set_defaults(func=cmd_rerun)
 
     cf = sub.add_parser("cf", help="counterfactual sweep: conflict / control / bare")
     cf.add_argument("--lengths", default="128k")
