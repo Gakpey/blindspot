@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+data/cache/
+data/*.lock
+data/*.tmp
+eval/tmp/
+node_modules/
+*.tmp
