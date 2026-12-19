@@ -78,4 +78,6 @@ def verify(answer, gold, spec: dict) -> bool:
         return regex(answer, spec["pattern"])
     if kind == "set":
         return set_equal(answer, gold)
+    if kind == "instruction":
+        return regex(answer, spec["pattern"]) and contains(answer, spec["value"])
     raise ValueError(f"unknown verifier {kind}")

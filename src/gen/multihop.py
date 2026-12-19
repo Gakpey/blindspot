@@ -35,7 +35,8 @@ def _final(style: str, holder: str, code: str) -> str:
 
 def generate(seed: int, length: int, depth: float, k: int = 2, style: str | None = None, **_ignored):
     rng = random.Random(seed)
-    style = style or STYLES[rng.randrange(len(STYLES))]
+    aux = random.Random(seed ^ 0xA5A5A5)
+    style = style or STYLES[aux.randrange(len(STYLES))]
     chain = [random_entity(rng) for _ in range(k + 1)]
     # keep the chain acyclic with distinct names
     chain = list(dict.fromkeys(chain))

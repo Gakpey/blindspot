@@ -1,13 +1,16 @@
 """Task family registry. One fixed entry point for every probe."""
 from __future__ import annotations
 
-from . import aggregation, multihop, retrieval
+from . import aggregation, distractor, instruction, multihop, retrieval, state
 from .common import Task, stable_int
 
 FAMILIES = {
     "retrieval": retrieval.generate,
     "multihop": multihop.generate,
     "aggregation": aggregation.generate,
+    "state": state.generate,
+    "instruction": instruction.generate,
+    "distractor": distractor.generate,
 }
 
 

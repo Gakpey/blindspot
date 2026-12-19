@@ -47,11 +47,15 @@ FULL_FAMILIES = [
     {"family": "multihop", "k": 2},
     {"family": "multihop", "k": 4},
     {"family": "aggregation", "items": 20},
+    {"family": "state"},
+    {"family": "instruction"},
+    {"family": "distractor", "decoys": 5},
 ]
 FULL_LENGTHS = [32_000, 128_000, 512_000, 1_000_000, 2_000_000, 3_600_000]
 FULL_DEPTHS = [0.0, 0.25, 0.5, 0.75, 1.0]
 SHORT_LENGTHS = {32_000, 128_000, 512_000}
 LONG_ONLY = {"retrieval", "multihop", "aggregation"}
+SHORT_ONLY = {"state", "instruction", "distractor"}
 
 
 def parse_length(value: str) -> int:
@@ -82,6 +86,8 @@ def full_cells() -> list[dict]:
     for family in FULL_FAMILIES:
         for length in FULL_LENGTHS:
             if length > 1_000_000 and family["family"] not in LONG_ONLY:
+                continue
+            if family["family"] in SHORT_ONLY and length > 512_000:
                 continue
             for depth in FULL_DEPTHS:
                 cells.append({**family, "length": length, "depth": depth})
@@ -156,8 +162,12 @@ def cmd_run(args) -> int:
 
 def _cf_tasks(length: int, depth: float, items: int, groups: set[str] | None = None) -> list:
     tasks = []
-    for idx in range(items):
-        if groups and ITEMS[idx % len(ITEMS)]["group"] not in groups:
+    if items >= len(ITEMS):
+        indices = list(range(len(ITEMS)))
+    else:
+        indices = sorted({round(i * (len(ITEMS) - 1) / max(1, items - 1)) for i in range(items)})
+    for idx in indices:
+        if groups and ITEMS[idx]["group"] not in groups:
             continue
         for condition in CONDITIONS:
             seed = cell_seed("counterfactual", {"item": idx, "condition": condition}, length, depth, 0)
@@ -179,8 +189,10 @@ def _cf_summary(records: list[dict]) -> list[dict]:
         stats = proportion(ok, len(rows_in))
         row = {"group": group, "condition": condition, **stats}
         if condition == "conflict":
-            item = next(i for i in ITEMS if i["group"] == group)
-            kinds = [classify(r["answer"], item) for r in rows_in]
+            kinds = [
+                classify(r["answer"], ITEMS[int(r.get("item_index") or 0) % len(ITEMS)])
+                for r in rows_in
+            ]
             row["followed_document"] = kinds.count("conflict") / len(kinds)
             row["from_memory"] = kinds.count("truth") / len(kinds)
         rows.append(row)
@@ -189,6 +201,9 @@ def _cf_summary(records: list[dict]) -> list[dict]:
 
 def cmd_gate(args) -> int:
     cells = gate_cells()
+    if getattr(args, "length", None):
+        wanted = [parse_length(x) for x in args.length.split(",")]
+        cells = [c for c in cells if c["length"] in wanted]
     if args.dry_run:
         _dry_run(cells, args.n)
         cf_tasks = _cf_tasks(128_000, 0.5, args.cf_items)
@@ -204,7 +219,7 @@ def cmd_gate(args) -> int:
 
     print("== gate: counterfactual probe ==")
     client = make_client(args)
-    cf_task_list = _cf_tasks(128_000, 0.5, args.cf_items)
+    cf_task_list = _cf_tasks(args.cf_length, 0.5, args.cf_items)
     try:
         cf_records = atlas.run_tasks(
             client, cf_task_list, concurrency=args.concurrency, results_path=Path(args.results)
@@ -302,7 +317,9 @@ def render_gate(atlas_data: dict, cf_rows: list[dict], projection: dict, usage: 
             spans.append(max(accs) - min(accs))
     clear_change = any(s >= 0.2 for s in spans)
     conflict = [r for r in cf_rows if r["condition"] == "conflict" and r["accuracy"] is not None]
-    cf_follow = sum(r["accuracy"] for r in conflict) / len(conflict) if conflict else None
+    pooled_n = sum(r["n"] for r in conflict)
+    pooled_ok = sum(r["correct"] for r in conflict)
+    cf_follow = pooled_ok / pooled_n if pooled_n else None
     cf_ok = cf_follow is not None and 0 < cf_follow < 1
     cost_ok = usage.get("budget") is None or projection["total_prompt_tokens"] <= usage["budget"]
 
@@ -400,8 +417,9 @@ def cmd_diff(args) -> int:
 
 def cmd_report(args) -> int:
     records = [json.loads(line) for line in Path(args.results).read_text().splitlines() if line.strip()]
-    data = atlas.aggregate(records)
     out = Path(args.atlas)
+    old = json.loads(out.read_text()) if out.exists() else {}
+    data = atlas.aggregate(records, model=old.get("model", ""), base_url=old.get("base_url", ""))
     out.write_text(json.dumps(data, indent=1))
     written = plots.write_all(out, out.parent)
     print(f"wrote {out} and {len(written)} PNGs")
@@ -436,6 +454,8 @@ def build_parser() -> argparse.ArgumentParser:
     gate = sub.add_parser("gate", help="mini atlas + counterfactual, writes docs/gate-result.md")
     gate.add_argument("--n", type=int, default=5)
     gate.add_argument("--cf-items", type=int, default=20)
+    gate.add_argument("--cf-length", type=int, default=128_000)
+    gate.add_argument("--length", default=None, help="comma list of target lengths to keep")
     gate.add_argument("--dry-run", action="store_true")
     add_run_flags(gate)
     gate.set_defaults(func=cmd_gate)

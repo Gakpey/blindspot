@@ -23,7 +23,8 @@ def generate(
     **_ignored,
 ):
     rng = random.Random(seed)
-    mode = mode or rng.choice(["count", "sum"])
+    aux = random.Random(seed ^ 0xA5A5A5)
+    mode = mode or aux.choice(["count", "sum"])
     host = f"FLUX-{rng.randint(10, 99):02d}"
     m = items
 

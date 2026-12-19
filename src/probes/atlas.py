@@ -11,6 +11,8 @@ from ..gen import cell_seed, generate
 from ..llm import BudgetExceeded, LLMClient, cost_usd
 from ..score.stats import proportion
 from ..score.verifiers import parse_answer, verify
+from .counterfactual import classify
+from .counterfactual_items import ITEMS
 
 LENGTH_LADDER = [32_000, 128_000, 256_000, 512_000, 1_000_000, 2_000_000, 3_600_000]
 DEFAULT_RESULTS = Path("eval/results.jsonl")
@@ -76,6 +78,7 @@ def run_tasks(
             "mode": task.meta.get("mode"),
             "group": task.meta.get("group"),
             "condition": task.meta.get("condition"),
+            "item_index": task.meta.get("item_index"),
             "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }
         try:
@@ -102,6 +105,10 @@ def run_tasks(
             return record
         answer, json_ok = parse_answer(res["text"])
         correct = verify(answer, task.gold, task.verifier)
+        answer_kind = None
+        if task.family == "counterfactual":
+            item = ITEMS[int(task.meta.get("item_index") or 0) % len(ITEMS)]
+            answer_kind = classify(answer, item)
         record.update(
             {
                 "prompt_tokens": res["prompt_tokens"],
@@ -115,8 +122,10 @@ def run_tasks(
                 "answer": answer,
                 "json_ok": json_ok,
                 "correct": bool(correct),
+                "answer_kind": answer_kind,
                 "raw_text": res["text"][:400],
                 "evidence": _evidence_excerpt(task),
+                "question_tail": task.messages[-1]["content"][-320:],
                 "cost_usd": round(
                     cost_usd(res["prompt_tokens"], res["cached_tokens"], res["completion_tokens"]), 6
                 ),
@@ -169,12 +178,22 @@ def aggregate(records: list[dict], *, model: str = "", base_url: str = "") -> di
                     sum(r["prompt_tokens"] for r in rows) / max(1, len(rows))
                 ),
                 "cost_usd": round(sum(r.get("cost_usd", 0) for r in rows), 4),
+                "first_ts": min((r.get("ts") or "") for r in rows),
+                **(
+                    {
+                        "followed_document": sum(1 for r in rows if r.get("answer_kind") == "conflict") / len(rows),
+                        "from_memory": sum(1 for r in rows if r.get("answer_kind") == "truth") / len(rows),
+                    }
+                    if family == "counterfactual"
+                    else {}
+                ),
                 "failures": [
                     {
                         "task_id": r["task_id"],
                         "answer": r["answer"],
                         "gold": r["gold"],
                         "evidence": r.get("evidence"),
+                        "question": r.get("question_tail"),
                     }
                     for r in rows
                     if not r["correct"]
@@ -186,9 +205,9 @@ def aggregate(records: list[dict], *, model: str = "", base_url: str = "") -> di
     diff_groups: dict[tuple, list[dict]] = {}
     for rec in records:
         if rec["family"] == "multihop":
-            diff_groups.setdefault(("k", rec.get("k"), rec.get("length_bin"))).append(rec)
+            diff_groups.setdefault(("k", rec.get("k"), rec.get("length_bin")), []).append(rec)
         elif rec["family"] == "aggregation":
-            diff_groups.setdefault(("items", rec.get("items"), rec.get("length_bin"))).append(rec)
+            diff_groups.setdefault(("items", rec.get("items"), rec.get("length_bin")), []).append(rec)
     for (kind, value, length_bin), rows in sorted(diff_groups.items(), key=lambda x: str(x[0])):
         ok = sum(1 for r in rows if r["correct"])
         by_difficulty.append(

@@ -293,6 +293,8 @@ def make_task(
     bare: bool = False,
 ) -> Task:
     messages = bare_question(question) if bare else document_prompt(context, question, system)
+    meta = dict(meta or {})
+    meta.setdefault("style", style)
     return Task(
         id=task_id(family, seed, target_length, depth, variant),
         family=family,
@@ -302,5 +304,5 @@ def make_task(
         messages=messages,
         gold=gold,
         verifier=verifier,
-        meta={**(meta or {}), "style": style},
+        meta=meta,
     )

@@ -1,0 +1,170 @@
+{
+ "generated_at": "2026-12-19T01:33:30+00:00",
+ "model": "subq-savant-1.4",
+ "base_url": "https://api.subq.ai/v1",
+ "cells": [
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 0.0,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32265,
+   "cost_usd": 0.0064,
+   "failures": []
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 0.5,
+   "n": 1,
+   "correct": 0,
+   "accuracy": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.7934567085261071,
+   "mean_prompt_tokens": 32249,
+   "cost_usd": 0.0047,
+   "failures": [
+    {
+     "task_id": "aggregation-m20-count-32k-d050-s507477",
+     "answer": 19,
+     "gold": 20,
+     "evidence": "host=FLUX-41 matching bytes=[4017, 604, 2828, 8036, 4404]"
+    }
+   ]
+  },
+  {
+   "family": "aggregation",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 1.0,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32270,
+   "cost_usd": 0.0038,
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 0.0,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32260,
+   "cost_usd": 0.0033,
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 0.5,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32902,
+   "cost_usd": 0.0034,
+   "failures": []
+  },
+  {
+   "family": "multihop",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 1.0,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 33493,
+   "cost_usd": 0.004,
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 0.0,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32429,
+   "cost_usd": 0.0033,
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 0.5,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32277,
+   "cost_usd": 0.0033,
+   "failures": []
+  },
+  {
+   "family": "retrieval",
+   "variant": "",
+   "length_bin": 32000,
+   "depth": 1.0,
+   "n": 1,
+   "correct": 1,
+   "accuracy": 1.0,
+   "wilson_lo": 0.20654329147389294,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32299,
+   "cost_usd": 0.0033,
+   "failures": []
+  }
+ ],
+ "by_difficulty": [
+  {
+   "kind": "items",
+   "value": 20,
+   "length_bin": 32000,
+   "n": 3,
+   "correct": 2,
+   "accuracy": 0.6666666666666666,
+   "wilson_lo": 0.2076549551264879,
+   "wilson_hi": 0.9385096847238394
+  },
+  {
+   "kind": "k",
+   "value": 4,
+   "length_bin": 32000,
+   "n": 3,
+   "correct": 3,
+   "accuracy": 1.0,
+   "wilson_lo": 0.43849391955098227,
+   "wilson_hi": 1.0
+  }
+ ],
+ "totals": {
+  "tasks": 9,
+  "prompt_tokens": 292444,
+  "completion_tokens": 13053,
+  "correct": 8,
+  "errors": 0,
+  "cost_usd": 0.0354
+ }
+}

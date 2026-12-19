@@ -24,7 +24,8 @@ def fact_record(style: str, rng: random.Random, entity: str, attr: str, value: s
 
 def generate(seed: int, length: int, depth: float, style: str | None = None, **_ignored):
     rng = random.Random(seed)
-    style = style or STYLES[rng.randrange(len(STYLES))]
+    aux = random.Random(seed ^ 0xA5A5A5)
+    style = style or STYLES[aux.randrange(len(STYLES))]
     entity = random_entity(rng)
     attr = rng.choice(ATTRS)
     value = random_code(rng)
