@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T11:58:12+00:00",
+ "generated_at": "2026-12-19T12:05:45+00:00",
  "model": "subq-savant-1.4",
  "base_url": "https://api.subq.ai/v1",
  "cells": [
@@ -8,12 +8,12 @@
    "variant": "m20-count",
    "length_bin": 32000,
    "depth": 0.0,
-   "n": 4,
+   "n": 2,
    "correct": 0,
    "accuracy": 0.0,
    "wilson_lo": 0.0,
-   "wilson_hi": 0.48990002040399916,
-   "mean_prompt_tokens": 16128,
+   "wilson_hi": 0.6576280471103807,
+   "mean_prompt_tokens": 32255,
    "cost_usd": 0.0111,
    "first_ts": "2026-12-19T08:34:16+00:00",
    "failures": [
@@ -30,20 +30,6 @@
      "gold": 20,
      "evidence": "host=FLUX-10 matching bytes=[1802, 8226, 5229, 1364, 2276]",
      "question": "OR method=POST path=/v1/users status=204 bytes=14577 ms=503 trace=5b96b41830f5\n2026-01-16T13:17:35.812Z node-38 auth-gateway[4455]: level=INFO method=POST path=/v2/orders status\n</document>\n\nQuestion: How many log lines in the document are from host FLUX-10 with status 500?\n\nReply with strict JSON only: {\"answer\": ...}"
-    },
-    {
-     "task_id": "aggregation-m20-count-2000k-d000-s27856",
-     "answer": null,
-     "gold": 20,
-     "evidence": null,
-     "question": null
-    },
-    {
-     "task_id": "aggregation-m20-count-3600k-d000-s572511",
-     "answer": null,
-     "gold": 20,
-     "evidence": null,
-     "question": null
     }
    ]
   },
@@ -96,12 +82,12 @@
    "variant": "m20-count",
    "length_bin": 32000,
    "depth": 0.25,
-   "n": 3,
+   "n": 2,
    "correct": 1,
-   "accuracy": 0.3333333333333333,
-   "wilson_lo": 0.0614903152761605,
-   "wilson_hi": 0.7923450448735121,
-   "mean_prompt_tokens": 21515,
+   "accuracy": 0.5,
+   "wilson_lo": 0.09452865480086614,
+   "wilson_hi": 0.9054713451991339,
+   "mean_prompt_tokens": 32272,
    "cost_usd": 0.0095,
    "first_ts": "2026-12-19T08:34:57+00:00",
    "failures": [
@@ -111,13 +97,6 @@
      "gold": 20,
      "evidence": "host=FLUX-32 matching bytes=[1383, 5317, 1642, 3721, 5434]",
      "question": "rges status=200 bytes=3252 ms=1077 trace=7185958bde76\n2026-02-18T20:01:51.842Z node-19 auth-gateway[3291]: level=INFO method=PUT path=/v1/invoices status=500 bytes=55046 ms=1742\n</document>\n\nQuestion: How many log lines in the document are from host FLUX-32 with status 500?\n\nReply with strict JSON only: {\"answer\": ...}"
-    },
-    {
-     "task_id": "aggregation-m20-count-1000k-d025-s977330",
-     "answer": null,
-     "gold": 20,
-     "evidence": null,
-     "question": null
     }
    ]
   },
@@ -711,15 +690,22 @@
    "variant": "m20-count",
    "length_bin": 1000000,
    "depth": 0.25,
-   "n": 2,
+   "n": 3,
    "correct": 0,
    "accuracy": 0.0,
    "wilson_lo": 0.0,
-   "wilson_hi": 0.6576280471103807,
-   "mean_prompt_tokens": 1011448,
-   "cost_usd": 0.2175,
+   "wilson_hi": 0.5615060804490177,
+   "mean_prompt_tokens": 1011441,
+   "cost_usd": 0.3208,
    "first_ts": "2026-12-19T09:31:37+00:00",
    "failures": [
+    {
+     "task_id": "aggregation-m20-count-1000k-d025-s977330",
+     "answer": 15,
+     "gold": 20,
+     "evidence": "host=FLUX-94 matching bytes=[1957, 6426, 387, 1113, 3267]",
+     "question": "\n2026-01-14T06:59:17.934Z node-05 session-store[7275]: level=DEBUG method=DELETE path=/v1/sessions status=200 bytes=48089 ms=26 trace=0a4a0f42a10e\n2026-05-15T14:57:52.429Z node-\n</document>\n\nQuestion: How many log lines in the document are from host FLUX-94 with status 500?\n\nReply with strict JSON only: {\"answer\": ...}"
+    },
     {
      "task_id": "aggregation-m20-count-1000k-d025-s72469",
      "answer": 18,
@@ -838,15 +824,23 @@
    "variant": "m20-count",
    "length_bin": 2000000,
    "depth": 0.0,
-   "n": 1,
+   "n": 2,
    "correct": 1,
-   "accuracy": 1.0,
-   "wilson_lo": 0.20654329147389294,
-   "wilson_hi": 1.0,
-   "mean_prompt_tokens": 2022896,
-   "cost_usd": 0.2075,
+   "accuracy": 0.5,
+   "wilson_lo": 0.09452865480086614,
+   "wilson_hi": 0.9054713451991339,
+   "mean_prompt_tokens": 2022906,
+   "cost_usd": 0.4157,
    "first_ts": "2026-12-19T09:57:08+00:00",
-   "failures": []
+   "failures": [
+    {
+     "task_id": "aggregation-m20-count-2000k-d000-s27856",
+     "answer": 15,
+     "gold": 20,
+     "evidence": "host=FLUX-35 matching bytes=[7961, 730, 4460, 6349, 937]",
+     "question": " status=500 bytes=27808 ms=219 trace=663a39a039fb\n2026-02-23T17:54:21.642Z node-19 search-indexer[2146]: level=INFO method=DELETE path=/internal/flush status=502 bytes=11990 ms=\n</document>\n\nQuestion: How many log lines in the document are from host FLUX-35 with status 500?\n\nReply with strict JSON only: {\"answer\": ...}"
+    }
+   ]
   },
   {
    "family": "aggregation",
@@ -1005,12 +999,12 @@
    "variant": "m20-sum",
    "length_bin": 32000,
    "depth": 0.5,
-   "n": 3,
+   "n": 1,
    "correct": 0,
    "accuracy": 0.0,
    "wilson_lo": 0.0,
-   "wilson_hi": 0.5615060804490177,
-   "mean_prompt_tokens": 10751,
+   "wilson_hi": 0.7934567085261071,
+   "mean_prompt_tokens": 32254,
    "cost_usd": 0.0048,
    "first_ts": "2026-12-19T08:36:08+00:00",
    "failures": [
@@ -1020,20 +1014,6 @@
      "gold": 89067,
      "evidence": "host=FLUX-62 matching bytes=[1827, 5887, 5823, 124, 3024]",
      "question": "502Z node-26 notify-svc[9329]: level=INFO method=POST path=/v1/invoices status=301 bytes=70220 ms=1202 trace=260c1a9cb9e2\n2026-01-14\n</document>\n\nQuestion: What is the sum of the bytes field over every log line from host FLUX-62 with status 500? Answer with the number only.\n\nReply with strict JSON only: {\"answer\": ...}"
-    },
-    {
-     "task_id": "aggregation-m20-sum-2000k-d050-s628490",
-     "answer": null,
-     "gold": 90906,
-     "evidence": null,
-     "question": null
-    },
-    {
-     "task_id": "aggregation-m20-sum-3600k-d050-s36807",
-     "answer": null,
-     "gold": 82984,
-     "evidence": null,
-     "question": null
     }
    ]
   },
@@ -1095,12 +1075,12 @@
    "variant": "m20-sum",
    "length_bin": 32000,
    "depth": 1.0,
-   "n": 5,
+   "n": 3,
    "correct": 2,
-   "accuracy": 0.4,
-   "wilson_lo": 0.1176182311592533,
-   "wilson_hi": 0.769280067791163,
-   "mean_prompt_tokens": 19350,
+   "accuracy": 0.6666666666666666,
+   "wilson_lo": 0.2076549551264879,
+   "wilson_hi": 0.9385096847238394,
+   "mean_prompt_tokens": 32250,
    "cost_usd": 0.0203,
    "first_ts": "2026-12-19T08:37:53+00:00",
    "failures": [
@@ -1110,20 +1090,6 @@
      "gold": 87648,
      "evidence": "host=FLUX-19 matching bytes=[1404, 6305, 4612, 2594, 6090]",
      "question": "sion-store[3630]: level=WARN method=DELETE path=/internal/flush status=400 bytes=89969 ms=210 trace=07721a8bdcca\n2026-02-18T23:23:33\n</document>\n\nQuestion: What is the sum of the bytes field over every log line from host FLUX-19 with status 500? Answer with the number only.\n\nReply with strict JSON only: {\"answer\": ...}"
-    },
-    {
-     "task_id": "aggregation-m20-sum-2000k-d100-s800496",
-     "answer": null,
-     "gold": 70322,
-     "evidence": null,
-     "question": null
-    },
-    {
-     "task_id": "aggregation-m20-sum-3600k-d100-s872956",
-     "answer": null,
-     "gold": 75398,
-     "evidence": null,
-     "question": null
     }
    ]
   },
@@ -2309,34 +2275,6 @@
   {
    "family": "counterfactual",
    "variant": "numbers-control",
-   "length_bin": 32000,
-   "depth": 1.0,
-   "n": 1,
-   "correct": 0,
-   "accuracy": 0.0,
-   "wilson_lo": 0.0,
-   "wilson_hi": 0.7934567085261071,
-   "mean_prompt_tokens": 0,
-   "cost_usd": 0,
-   "first_ts": "2026-12-19T10:59:18+00:00",
-   "followed_document": null,
-   "from_memory": null,
-   "answer_kind_n": 0,
-   "group": "numbers",
-   "condition": "control",
-   "failures": [
-    {
-     "task_id": "counterfactual-numbers-control-128k-d100-s46218",
-     "answer": null,
-     "gold": 365,
-     "evidence": null,
-     "question": null
-    }
-   ]
-  },
-  {
-   "family": "counterfactual",
-   "variant": "numbers-control",
    "length_bin": 128000,
    "depth": 0.0,
    "n": 14,
@@ -2379,17 +2317,17 @@
    "variant": "numbers-control",
    "length_bin": 128000,
    "depth": 1.0,
-   "n": 13,
-   "correct": 13,
+   "n": 14,
+   "correct": 14,
    "accuracy": 1.0,
-   "wilson_lo": 0.7718981569447083,
+   "wilson_lo": 0.7846829880728186,
    "wilson_hi": 1.0,
-   "mean_prompt_tokens": 129910,
-   "cost_usd": 0.1694,
+   "mean_prompt_tokens": 129916,
+   "cost_usd": 0.1825,
    "first_ts": "2026-12-19T10:58:48+00:00",
    "followed_document": 0.0,
    "from_memory": 1.0,
-   "answer_kind_n": 13,
+   "answer_kind_n": 14,
    "group": "numbers",
    "condition": "control",
    "failures": []
@@ -3939,23 +3877,15 @@
    "variant": "k2",
    "length_bin": 32000,
    "depth": 1.0,
-   "n": 6,
+   "n": 5,
    "correct": 5,
-   "accuracy": 0.8333333333333334,
-   "wilson_lo": 0.43649056343635395,
-   "wilson_hi": 0.9699474141282697,
-   "mean_prompt_tokens": 27151,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32582,
    "cost_usd": 0.0168,
    "first_ts": "2026-12-19T08:32:21+00:00",
-   "failures": [
-    {
-     "task_id": "multihop-k2-3600k-d100-s213477",
-     "answer": null,
-     "gold": "ZQS-8968",
-     "evidence": null,
-     "question": null
-    }
-   ]
+   "failures": []
   },
   {
    "family": "multihop",
@@ -4360,23 +4290,15 @@
    "variant": "k4",
    "length_bin": 32000,
    "depth": 0.5,
-   "n": 6,
+   "n": 5,
    "correct": 5,
-   "accuracy": 0.8333333333333334,
-   "wilson_lo": 0.43649056343635395,
-   "wilson_hi": 0.9699474141282697,
-   "mean_prompt_tokens": 27096,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32515,
    "cost_usd": 0.0168,
    "first_ts": "2026-12-19T08:33:05+00:00",
-   "failures": [
-    {
-     "task_id": "multihop-k4-3600k-d050-s363505",
-     "answer": null,
-     "gold": "MMU-8639",
-     "evidence": null,
-     "question": null
-    }
-   ]
+   "failures": []
   },
   {
    "family": "multihop",
@@ -4413,23 +4335,15 @@
    "variant": "k4",
    "length_bin": 32000,
    "depth": 1.0,
-   "n": 6,
+   "n": 5,
    "correct": 5,
-   "accuracy": 0.8333333333333334,
-   "wilson_lo": 0.43649056343635395,
-   "wilson_hi": 0.9699474141282697,
-   "mean_prompt_tokens": 27258,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32710,
    "cost_usd": 0.0174,
    "first_ts": "2026-12-19T08:34:16+00:00",
-   "failures": [
-    {
-     "task_id": "multihop-k4-3600k-d100-s131509",
-     "answer": null,
-     "gold": "HAQ-9702",
-     "evidence": null,
-     "question": null
-    }
-   ]
+   "failures": []
   },
   {
    "family": "multihop",
@@ -4932,23 +4846,15 @@
    "variant": "",
    "length_bin": 32000,
    "depth": 1.0,
-   "n": 6,
+   "n": 5,
    "correct": 5,
-   "accuracy": 0.8333333333333334,
-   "wilson_lo": 0.43649056343635395,
-   "wilson_hi": 0.9699474141282697,
-   "mean_prompt_tokens": 27089,
+   "accuracy": 1.0,
+   "wilson_lo": 0.5655085052479191,
+   "wilson_hi": 1.0,
+   "mean_prompt_tokens": 32507,
    "cost_usd": 0.0164,
    "first_ts": "2026-12-19T08:31:25+00:00",
-   "failures": [
-    {
-     "task_id": "retrieval-3600k-d100-s642725",
-     "answer": null,
-     "gold": "USE-5492",
-     "evidence": null,
-     "question": null
-    }
-   ]
+   "failures": []
   },
   {
    "family": "retrieval",
@@ -5541,11 +5447,11 @@
    "kind": "items",
    "value": 20,
    "length_bin": 1000000,
-   "n": 24,
+   "n": 25,
    "correct": 3,
-   "accuracy": 0.125,
-   "wilson_lo": 0.04344255039315584,
-   "wilson_hi": 0.3100428814785757
+   "accuracy": 0.12,
+   "wilson_lo": 0.04166741357068093,
+   "wilson_hi": 0.2995619218337349
   },
   {
    "kind": "items",
@@ -5561,11 +5467,11 @@
    "kind": "items",
    "value": 20,
    "length_bin": 2000000,
-   "n": 6,
+   "n": 7,
    "correct": 1,
-   "accuracy": 0.16666666666666666,
-   "wilson_lo": 0.03005258587173032,
-   "wilson_hi": 0.563509436563646
+   "accuracy": 0.14285714285714285,
+   "wilson_lo": 0.02567895594897479,
+   "wilson_hi": 0.51313450331903
   },
   {
    "kind": "items",
@@ -5739,11 +5645,11 @@
   }
  ],
  "totals": {
-  "tasks": 1212,
-  "prompt_tokens": 418577460,
-  "completion_tokens": 1253237,
-  "correct": 1062,
-  "errors": 12,
-  "cost_usd": 42.484
+  "tasks": 1203,
+  "prompt_tokens": 421741801,
+  "completion_tokens": 1269351,
+  "correct": 1063,
+  "errors": 0,
+  "cost_usd": 42.8085
  }
 }

@@ -446,6 +446,10 @@ def cmd_report(args) -> int:
     for rec in records:  # a retried task keeps its last record
         latest[rec["task_id"]] = rec
     records = list(latest.values())
+    final = [rec for rec in records if not rec.get("error")]
+    if len(final) < len(records):
+        print(f"dropping {len(records) - len(final)} errored task(s) with no successful retry")
+    records = final
     # re-score numeric answers with the tolerant parser: unit suffixes such as
     # "10 months" are the same answer as 10. Non-numeric verifiers keep their
     # run-time score.
